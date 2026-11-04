@@ -1,0 +1,78 @@
+@theme {
+  --color-accent-50: #e9f7ef;
+  --color-accent-100: #c8ecd5;
+  --color-accent-200: #94d9ae;
+  --color-accent-300: #5cc184;
+  --color-accent-400: #1fa45c;
+  --color-accent-500: #0a6b3a;
+  --color-accent-600: #08592f;
+  --color-accent-700: #064525;
+  --color-accent-800: #042e19;
+  --color-accent-900: #021f11;
+  --color-accent-950: #06120c;
+  --color-brand-forest: #042e19;
+  --color-emergency-red: #e5484d;
+  --color-gold: #f2a81d;
+  --color-gold-light: #ffd27a;
+  --color-gold-dark: #b7790a;
+  --color-brand-whatsapp: #128c7e;
+  --color-brand-whatsapp-hover: #0e7166;
+  --color-safety-yellow: #f2a81d;
+  --color-status-success-bg: #e9f7ef;
+  --color-status-success-text: #064525;
+  --color-status-success-bg-dark: #0b3921;
+  --color-status-success-text-dark: #94d9ae;
+  --font-inter: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-inter: var(--font);
+  --red: #e5484d;
+  --green: #0a6b3a;
+  --gold: #f2a81d;
+
+  --color-background-full: #f6f3eb;
+  --color-background-primary-default: #ffffff;
+  --color-background-primary-hover: #f4f8f5;
+  --color-background-primary-active: #e9f7ef;
+  --color-background-secondary-default: #f6f3eb;
+  --color-background-secondary-hover: #e9f7ef;
+  --color-background-tertiary-default: #e9f7ef;
+  --color-border-button-default: #dce7df;
+  --color-border-button-hover: #b9d1c1;
+  --color-border-button-active: #94d9ae;
+  --color-border-checkbox-default: #a7b9ac;
+  --color-separator-border: #e3e9e4;
+  --color-text-primary: #0b1210;
+  --color-text-secondary: #52635a;
+  --color-text-tertiary: #6b7c74;
+  --color-text-placeholder: #78877f;
+  --color-foreground-icon-primary: #0b1210;
+  --color-foreground-icon-secondary: #52635a;
+  --color-foreground-icon-tertiary: #6b7c74;
+}
+
+.dark {
+  --color-background-full: #06120c;
+  --color-background-primary-default: #0b1f16;
+  --color-background-primary-hover: #123020;
+  --color-background-primary-active: #1a402b;
+  --color-background-secondary-default: #0b1210;
+  --color-background-secondary-hover: #14221b;
+  --color-background-tertiary-default: #1a2c21;
+  --color-border-button-default: #294536;
+  --color-border-button-hover: #3a6048;
+  --color-border-checkbox-default: #557362;
+  --color-separator-border: #20372a;
+  --color-text-primary: #f5f7f2;
+  --color-text-secondary: #c3cec6;
+  --color-text-tertiary: #94a49a;
+  --color-text-placeholder: #91a198;
+  --color-foreground-icon-primary: #e7eee8;
+  --color-foreground-icon-secondary: #c3cec6;
+  --color-foreground-icon-tertiary: #94a49a;
+  --color-background-primary-disabled: #17271d;
+  --color-status-success-bg: var(--color-status-success-bg-dark);
+  --color-status-success-text: var(--color-status-success-text-dark);
+}

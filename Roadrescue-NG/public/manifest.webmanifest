@@ -1,0 +1,18 @@
+{
+  "name": "RoadRescue NG",
+  "short_name": "RoadRescue",
+  "description": "Quick, clear roadside help for Nigerian drivers.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F6F3EB",
+  "theme_color": "#042E19",
+  "icons": [
+    {
+      "src": "/roadrescue-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
