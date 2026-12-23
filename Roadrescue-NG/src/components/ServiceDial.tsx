@@ -104,7 +104,7 @@ function ServiceDial({ services, selected, onSelect }: {
       onPointerUp={endDrag}
       role="group"
     >
-      <div className="absolute inset-0" style={{ transform: `rotate(${angle}deg)`, transition }}>
+      <div className="pointer-events-none absolute inset-0" style={{ transform: `rotate(${angle}deg)`, transition }}>
         <svg aria-hidden className="absolute inset-0 size-full" viewBox="0 0 382 382">
           <circle className="fill-none stroke-dial-rim" cx="191" cy="191" r="188" strokeWidth="2" />
           {ticks.slice(1).map((tick) => (

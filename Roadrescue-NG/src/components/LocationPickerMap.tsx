@@ -29,9 +29,8 @@ function MapCenter({ coordinates }: { coordinates: GpsCoordinates | null }) {
 
   useEffect(() => {
     if (coordinates) {
-      map.flyTo([coordinates.latitude, coordinates.longitude], Math.max(map.getZoom(), 15), {
-        duration: 0.8,
-      })
+      // No animation: Leaflet throws if the map is removed while it is still moving.
+      map.setView([coordinates.latitude, coordinates.longitude], Math.max(map.getZoom(), 15), { animate: false })
     }
   }, [coordinates, map])
 
@@ -51,7 +50,7 @@ function LocationPickerMap({
 
   return (
     <div className="location-picker-map-frame">
-      <MapContainer center={center} zoom={coordinates ? 15 : 12} scrollWheelZoom className="location-picker-map">
+      <MapContainer center={center} zoom={coordinates ? 15 : 12} scrollWheelZoom zoomAnimation={false} className="location-picker-map">
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"

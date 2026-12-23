@@ -96,6 +96,8 @@ input {
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
+  /* The ring itself ignores taps: its corners swing over the button below. */
+  pointer-events: auto;
 }
 
 .dial-light-icon {
