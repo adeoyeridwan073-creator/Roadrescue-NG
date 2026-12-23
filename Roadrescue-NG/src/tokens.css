@@ -1,65 +1,72 @@
 @theme {
-  /* Nigerian road signs: sign green, reflective white, warning yellow. */
-  --color-accent-50: #e3f1ea;
-  --color-accent-100: #c5e2d4;
-  --color-accent-200: #9bcdb6;
-  --color-accent-300: #6dbd98;
-  --color-accent-400: #1c8a5b;
-  --color-accent-500: #00603a;
-  --color-accent-600: #005433;
-  --color-accent-700: #00472b;
-  --color-accent-800: #003821;
-  --color-accent-900: #0b3b28;
-  --color-accent-950: #0f2c20;
-  --color-sign: #00603a;
-  --color-sign-hover: #004d2e;
-  --color-action: #ffd100;
-  --color-action-hover: #f0c400;
-  --color-on-action: #101815;
-  --color-emergency-red: #c21f2b;
-  --color-status-success-bg: #e3f1ea;
-  --color-status-success-text: #00472b;
-  --color-status-success-bg-dark: #0f2c20;
-  --color-status-success-text-dark: #9bcdb6;
+  /* A car dashboard. Light face by day, dark face at night, amber for what matters. */
+  --color-accent-50: #fff4dd;
+  --color-accent-100: #ffe6b5;
+  --color-accent-200: #ffd27a;
+  --color-accent-300: #ffc04d;
+  --color-accent-400: #e39a10;
+  --color-accent-500: #8a5200;
+  --color-accent-600: #754500;
+  --color-accent-700: #633a00;
+  --color-accent-800: #4d2d00;
+  --color-accent-900: #3d2600;
+  --color-accent-950: #2a1b00;
+  --color-action: #ffb020;
+  --color-action-hover: #f2a00c;
+  --color-on-action: #0b0e11;
+  --color-chosen: #14191e;
+  --color-on-chosen: #ffffff;
+  --color-dial-face: #ffffff;
+  --color-dial-rim: #7c8891;
+  --color-dial-tick: #8b969e;
+  --color-needle: #c81e2b;
+  --color-lamp-amber: #955800;
+  --color-lamp-red: #c21f2b;
+  --color-lamp-green: #1c7442;
+  --color-lamp-blue: #1f5fae;
+  --color-emergency-red: #c01f2c;
+  --color-status-success-bg: #dff2e6;
+  --color-status-success-text: #14522f;
+  --color-status-success-bg-dark: #12301f;
+  --color-status-success-text-dark: #8fdcb0;
 
-  /* Readable at arm's length, outdoors. Nothing under 15px in the page. */
-  --text-body-regular: 1.0625rem;
+  /* Readable at arm's length, outdoors. Nothing under 15px. */
+  --text-body-regular: 1.125rem;
   --text-body-regular--line-height: 1.45;
-  --text-body-medium: 1.0625rem;
+  --text-body-medium: 1.125rem;
   --text-body-medium--line-height: 1.45;
-  --text-body-semibold: 1.0625rem;
+  --text-body-semibold: 1.125rem;
   --text-body-semibold--line-height: 1.45;
-  --text-body-bold: 1.0625rem;
+  --text-body-bold: 1.125rem;
   --text-body-bold--line-height: 1.45;
-  --text-body-2-regular: 1.0625rem;
+  --text-body-2-regular: 1.125rem;
   --text-body-2-regular--line-height: 1.45;
-  --text-body-2-medium: 1.0625rem;
+  --text-body-2-medium: 1.125rem;
   --text-body-2-medium--line-height: 1.45;
-  --text-body-2-semibold: 1.0625rem;
+  --text-body-2-semibold: 1.125rem;
   --text-body-2-semibold--line-height: 1.45;
-  --text-body-2-bold: 1.0625rem;
+  --text-body-2-bold: 1.125rem;
   --text-body-2-bold--line-height: 1.45;
-  --text-caption-1-regular: 1rem;
+  --text-caption-1-regular: 1.0625rem;
   --text-caption-1-regular--line-height: 1.45;
-  --text-caption-1-medium: 1rem;
+  --text-caption-1-medium: 1.0625rem;
   --text-caption-1-medium--line-height: 1.45;
-  --text-caption-1-semibold: 1rem;
+  --text-caption-1-semibold: 1.0625rem;
   --text-caption-1-semibold--line-height: 1.45;
-  --text-caption-1-bold: 1rem;
+  --text-caption-1-bold: 1.0625rem;
   --text-caption-1-bold--line-height: 1.45;
-  --text-caption-2-regular: 0.9375rem;
+  --text-caption-2-regular: 1rem;
   --text-caption-2-regular--line-height: 1.45;
-  --text-caption-2-medium: 0.9375rem;
+  --text-caption-2-medium: 1rem;
   --text-caption-2-medium--line-height: 1.45;
-  --text-caption-2-semibold: 0.9375rem;
+  --text-caption-2-semibold: 1rem;
   --text-caption-2-semibold--line-height: 1.45;
-  --text-caption-2-bold: 0.9375rem;
+  --text-caption-2-bold: 1rem;
   --text-caption-2-bold--line-height: 1.45;
 
-  /* Signs have small corners. Three sizes, no shadows. */
-  --radius-md: 4px;
-  --radius-lg: 4px;
-  --radius-xl: 6px;
+  --radius-md: 6px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
   --radius-2xl: 10px;
   --radius-3xl: 10px;
   --shadow-xs: 0 0 #0000;
@@ -68,50 +75,70 @@
 }
 
 :root {
-  --font: "Overpass Variable", ui-sans-serif, system-ui, sans-serif;
+  --font: "Saira Semi Condensed", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
   --font-inter: var(--font);
 
-  --color-background-full: #eef2f1;
+  --color-background-full: #e6eaed;
   --color-background-primary-default: #ffffff;
-  --color-background-primary-hover: #f4f7f6;
-  --color-background-primary-active: #e9f7ef;
-  --color-background-secondary-default: #eef2f1;
-  --color-background-secondary-hover: #e9f7ef;
-  --color-background-tertiary-default: #e9f7ef;
-  --color-border-button-default: #87958f;
-  --color-border-button-hover: #b9d1c1;
-  --color-border-button-active: #94d9ae;
-  --color-border-checkbox-default: #a7b9ac;
-  --color-separator-border: #cfd8d4;
-  --color-text-primary: #101815;
-  --color-text-secondary: #46534d;
-  --color-text-tertiary: #55625c;
-  --color-text-placeholder: #616e68;
-  --color-foreground-icon-primary: #0b1210;
-  --color-foreground-icon-secondary: #52635a;
-  --color-foreground-icon-tertiary: #6b7c74;
+  --color-background-primary-hover: #f3f5f7;
+  --color-background-primary-active: #e6eaed;
+  --color-background-secondary-default: #e6eaed;
+  --color-background-secondary-hover: #dbe1e5;
+  --color-background-tertiary-default: #dbe1e5;
+  --color-border-button-default: #7c8891;
+  --color-border-button-hover: #55616a;
+  --color-border-button-active: #14191e;
+  --color-border-checkbox-default: #7c8891;
+  --color-separator-border: #c9d1d7;
+  --color-text-primary: #0b0e11;
+  --color-text-secondary: #3f4a53;
+  --color-text-tertiary: #55616a;
+  --color-text-placeholder: #5c6871;
+  --color-foreground-icon-primary: #0b0e11;
+  --color-foreground-icon-secondary: #3f4a53;
+  --color-foreground-icon-tertiary: #55616a;
 }
 
 .dark {
-  --color-background-full: #0c1210;
-  --color-background-primary-default: #161f1b;
-  --color-background-primary-hover: #1e2924;
-  --color-background-primary-active: #1a402b;
-  --color-background-secondary-default: #1e2924;
-  --color-background-secondary-hover: #14221b;
-  --color-background-tertiary-default: #1a2c21;
-  --color-border-button-default: #6d7c75;
-  --color-border-button-hover: #3a6048;
-  --color-border-checkbox-default: #557362;
-  --color-separator-border: #2f3b36;
-  --color-text-primary: #f5f7f2;
-  --color-text-secondary: #c3cec6;
-  --color-text-tertiary: #94a49a;
-  --color-text-placeholder: #91a198;
-  --color-foreground-icon-primary: #e7eee8;
-  --color-foreground-icon-secondary: #c3cec6;
-  --color-foreground-icon-tertiary: #94a49a;
-  --color-background-primary-disabled: #17271d;
+  --color-accent-500: #ffb020;
+  --color-chosen: #f3f6f8;
+  --color-on-chosen: #0b0e11;
+  --color-dial-face: #14191e;
+  --color-dial-rim: #4a555f;
+  --color-dial-tick: #6f7a84;
+  --color-needle: #ff5a4d;
+  --color-lamp-amber: #ffb020;
+  --color-lamp-red: #ff5a4d;
+  --color-lamp-green: #5fd38a;
+  --color-lamp-blue: #6db7ff;
+  --color-background-full: #0b0e11;
+  --color-background-primary-default: #14191e;
+  --color-background-primary-hover: #1c2329;
+  --color-background-primary-active: #262f36;
+  --color-background-secondary-default: #1c2329;
+  --color-background-secondary-hover: #262f36;
+  --color-background-tertiary-default: #262f36;
+  --color-border-button-default: #6f7a84;
+  --color-border-button-hover: #96a1aa;
+  --color-border-checkbox-default: #6f7a84;
+  --color-separator-border: #323c45;
+  --color-text-primary: #f3f6f8;
+  --color-text-secondary: #bcc6ce;
+  --color-text-tertiary: #97a2ab;
+  --color-text-placeholder: #a3adb5;
+  --color-foreground-icon-primary: #f3f6f8;
+  --color-foreground-icon-secondary: #bcc6ce;
+  --color-foreground-icon-tertiary: #97a2ab;
+  --color-background-primary-disabled: #1c2329;
   --color-status-success-bg: var(--color-status-success-bg-dark);
   --color-status-success-text: var(--color-status-success-text-dark);
+}
+
+/* Flat buttons: one amber, no shading. */
+:root,
+.dark {
+  --gradient-button-primary-default: none;
+  --gradient-button-primary-hover: none;
+  --gradient-button-primary-active: none;
+  --gradient-button-primary-disabled: none;
 }

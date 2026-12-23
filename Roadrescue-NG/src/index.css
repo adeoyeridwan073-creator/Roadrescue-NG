@@ -1,4 +1,9 @@
-@import '@fontsource-variable/overpass';
+@import '@fontsource/saira-semi-condensed/latin-500.css';
+@import '@fontsource/saira-semi-condensed/latin-ext-500.css';
+@import '@fontsource/saira-semi-condensed/latin-600.css';
+@import '@fontsource/saira-semi-condensed/latin-ext-600.css';
+@import '@fontsource/saira-semi-condensed/latin-700.css';
+@import '@fontsource/saira-semi-condensed/latin-ext-700.css';
 @import './styles/globals.css';
 @import './tokens.css';
 @source "./";
@@ -13,7 +18,8 @@ body {
   min-width: 320px;
   margin: 0;
   font-family: var(--font-sans);
-  font-size: 17px;
+  font-size: 18px;
+  font-weight: 500;
   line-height: 1.5;
   text-rendering: optimizeLegibility;
   transition: background-color 180ms ease, color 180ms ease;
@@ -46,16 +52,74 @@ input {
   clip-path: inset(50%);
 }
 
-/* A road sign: flat green plate with the white line inside the edge. */
-.sign {
-  border-radius: 10px;
-  background: var(--color-sign);
-  color: #fff;
-  box-shadow: inset 0 0 0 4px var(--color-sign), inset 0 0 0 7px #fff;
+/* The dial scales with its own width, so sizes inside it are in cqw. */
+.service-dial {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  max-width: 460px;
+  aspect-ratio: 1;
+  margin-inline: auto;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  /* Up and down still scrolls the page. */
+  touch-action: pan-y;
 }
+
+.service-dial:active { cursor: grabbing; }
+
+.dial-light {
+  position: absolute;
+  top: calc(50% - 11.5cqw);
+  left: calc(50% - 12cqw);
+  display: flex;
+  width: 24cqw;
+  height: 23cqw;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2cqw;
+  border-radius: 8px;
+  font-size: clamp(15px, 4.5cqw, 20px);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.dial-light-icon {
+  width: 10cqw;
+  height: 10cqw;
+  transition: scale 300ms ease-out;
+}
+
+.dial-hub {
+  position: absolute;
+  inset: 29.3%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1cqw;
+  border: 3px solid var(--color-dial-rim);
+  border-radius: 50%;
+  background: var(--color-background-full);
+  text-align: center;
+  pointer-events: none;
+}
+
+/* The square around the turning dial sticks out at 45 degrees. Don't let it widen the page. */
+body { overflow-x: clip; }
+
+.lamp-amber { color: var(--color-lamp-amber); }
+.lamp-red { color: var(--color-lamp-red); }
+.lamp-green { color: var(--color-lamp-green); }
+.lamp-blue { color: var(--color-lamp-blue); }
 
 .bg-button-primary {
   background: var(--color-action) !important;
+  transition: none;
   color: var(--color-on-action) !important;
 }
 
@@ -78,7 +142,5 @@ h1, h2 { text-wrap: balance; }
     transition-duration: 0.01ms !important;
   }
 }
-
-.sign :focus-visible { outline-color: var(--color-action); }
 
 .sos-sheet::backdrop { background: rgb(0 0 0 / .55); }

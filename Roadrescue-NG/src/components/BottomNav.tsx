@@ -16,7 +16,7 @@ function BottomNav({ current, onNavigate, onSos }: {
       {items.map(({ id, label, icon: ItemIcon }) => (
         <button
           aria-current={current === id ? 'page' : undefined}
-          className={`grid min-h-16 place-items-center content-center gap-1 text-[0.8125rem] font-semibold ${current === id ? 'text-text-primary underline decoration-2 underline-offset-4' : 'text-text-secondary'}`}
+          className={`grid min-h-16 place-items-center content-center gap-1 text-[0.9375rem] font-semibold ${current === id ? 'text-text-primary underline decoration-2 underline-offset-4' : 'text-text-secondary'}`}
           key={id}
           onClick={() => onNavigate(id)}
           type="button"
