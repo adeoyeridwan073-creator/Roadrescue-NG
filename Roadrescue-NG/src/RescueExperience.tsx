@@ -128,6 +128,7 @@ function AppHeader({ theme, pidgin, screen, onThemeToggle, onPidginToggle, onNav
 const homeCopy = {
   en: {
     title: 'Broken down in Lagos?',
+    offer: '24/7 roadside assistance across Lagos: towing, tyre, battery and fuel.',
     intro: 'Turn the dial to the problem, or tap it.',
     price: 'See the price',
     danger: 'Someone is hurt',
@@ -143,6 +144,7 @@ const homeCopy = {
   },
   pcm: {
     title: 'Motor don spoil for Lagos?',
+    offer: '24/7 help for road, anywhere for Lagos: towing, tyre, battery and fuel.',
     intro: 'Turn the dial reach the problem, or tap am.',
     price: 'See the price',
     danger: 'Person wound',
@@ -176,24 +178,25 @@ function HomeScreen({ service, onServiceChange, onContinue, gpsCoordinates, loca
     <div className="grid gap-16 lg:gap-24">
       <div className="grid gap-4 lg:gap-6">
         {/* One column on a phone. On a wide screen: words, price and button on one side, dial on the other. */}
-        <section aria-labelledby="home-heading" className="sign grid gap-4 px-4 pb-5 pt-7 sm:px-9 sm:pb-8 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] min-[860px]:gap-x-10 xl:gap-x-16 min-[860px]:gap-y-10 min-[860px]:px-12 xl:px-16 min-[860px]:py-12">
-          <div className="px-1 min-[860px]:self-end min-[860px]:px-0">
-            <h1 className="text-[2.25rem] font-extrabold leading-[1.05] sm:text-[3rem] xl:text-[4.25rem] xl:leading-none" id="home-heading">{copy.title}</h1>
-            <p className="mt-2 min-[860px]:mt-4 min-[860px]:text-[1.25rem]">{copy.intro}</p>
+        <section aria-labelledby="home-heading" className="sign grid gap-4 px-4 pb-5 pt-7 sm:px-9 sm:pb-8 min-[700px]:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] min-[700px]:gap-x-7 lg:gap-x-10 xl:gap-x-16 min-[700px]:gap-y-10 min-[700px]:px-8 lg:px-12 xl:px-16 min-[700px]:py-12">
+          <div className="px-1 min-[700px]:self-end min-[700px]:px-0">
+            <h1 className="text-[2.25rem] font-extrabold leading-[1.05] min-[700px]:text-[2.5rem] lg:text-[3.25rem] xl:text-[4.25rem] xl:leading-none" id="home-heading">{copy.title}</h1>
+            <p className="mt-2 text-[1.125rem] font-bold leading-snug min-[700px]:mt-4 lg:text-[1.375rem]">{copy.offer}</p>
+            <p className="mt-2 lg:text-[1.25rem]">{copy.intro}</p>
           </div>
-          <div className="-mx-1 pt-1 sm:mx-0 min-[860px]:col-start-2 min-[860px]:row-span-2 min-[860px]:row-start-1 min-[860px]:self-center">
+          <div className="-mx-1 pt-1 sm:mx-0 min-[700px]:col-start-2 min-[700px]:row-span-2 min-[700px]:row-start-1 min-[700px]:self-center">
             <ServiceDial onSelect={onServiceChange} selected={service} services={services} />
           </div>
-          <div className="grid min-[860px]:max-w-[26rem] min-[860px]:self-start">
-            <p aria-hidden className="hidden min-[860px]:block">
+          <div className="grid min-[700px]:max-w-[26rem] min-[700px]:self-start">
+            <p aria-hidden className="hidden min-[700px]:block">
               <span className="block text-[1.75rem] font-bold leading-tight text-action">{service.name}</span>
               <span className="block whitespace-nowrap text-[1.75rem] font-bold leading-tight">{formatNaira(service.estimateMin)} to {formatNaira(service.estimateMax)}</span>
             </p>
-            <button className="min-h-16 rounded-md bg-action px-5 text-[1.375rem] font-bold text-on-action hover:bg-action-hover min-[860px]:mt-6" onClick={onContinue} type="button"><span className="min-[860px]:hidden">{copy.price}</span><span className="hidden min-[860px]:inline">Get help now</span></button>
+            <button className="min-h-16 rounded-md bg-action px-5 text-[1.375rem] font-bold text-on-action hover:bg-action-hover min-[700px]:mt-6" onClick={onContinue} type="button"><span className="min-[700px]:hidden">{copy.price}</span><span className="hidden min-[700px]:inline">Get help now</span></button>
           </div>
         </section>
 
-        <button className="flex min-h-18 items-center gap-4 rounded-2xl bg-emergency-red px-5 py-3 text-left text-text-white min-[860px]:px-12 xl:px-16" onClick={onSos} type="button">
+        <button className="flex min-h-18 items-center gap-4 rounded-2xl bg-emergency-red px-5 py-3 text-left text-text-white min-[700px]:px-8 lg:px-12 xl:px-16" onClick={onSos} type="button">
           <svg aria-hidden className="w-11 shrink-0" fill="none" stroke="currentColor" strokeLinejoin="round" strokeWidth="3.5" viewBox="0 0 50 46"><path d="M25 3 48 43H2zM25 17 37 37H13z" /></svg>
           <span className="grid"><strong className="text-[1.375rem] font-bold leading-tight">{copy.danger}</strong><span>{copy.dangerAction}</span></span>
         </button>

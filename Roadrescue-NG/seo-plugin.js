@@ -17,6 +17,12 @@ const structuredData = {
   telephone: `+${DISPATCH_WHATSAPP}`,
   areaServed: { '@type': 'City', name: 'Lagos', containedInPlace: { '@type': 'Country', name: 'Nigeria' } },
   address: { '@type': 'PostalAddress', addressLocality: 'Lagos', addressCountry: 'NG' },
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    opens: '00:00',
+    closes: '23:59',
+  },
   currenciesAccepted: 'NGN',
   paymentAccepted: 'Bank transfer, cash, POS',
   hasOfferCatalog: {
@@ -48,7 +54,7 @@ export default function seo() {
     <meta property="og:locale" content="en_NG" />
     <meta property="og:url" content="${SITE_URL}/" />
     <meta property="og:title" content="Broken down in Lagos? RoadRescue NG" />
-    <meta property="og:description" content="Send your location on WhatsApp and get a price before anyone sets off." />
+    <meta property="og:description" content="24/7 roadside assistance. Send your location on WhatsApp and get a price before anyone sets off." />
     <meta property="og:image" content="${SITE_URL}/og-image.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
@@ -58,7 +64,8 @@ export default function seo() {
     <script type="application/ld+json">${JSON.stringify(structuredData).replace(/</g, '\\u003c')}</script>`
       const words = `<main style="max-width:60rem;margin:0 auto;padding:1.5rem;font-family:sans-serif">
         <h1>Broken down in Lagos?</h1>
-        <p>Tap what you need. We reply on WhatsApp with a price before anyone sets off.</p>
+        <p>24/7 roadside assistance across Lagos: towing, tyre, battery and fuel.</p>
+        <p>Pick the problem. We reply on WhatsApp with a price before anyone sets off.</p>
         <ul>${services.map((service) => `<li>${escape(service.name)}: ${naira(service.estimateMin)} to ${naira(service.estimateMax)}</li>`).join('')}</ul>
         <p>WhatsApp <a href="https://wa.me/${DISPATCH_WHATSAPP}">0901 648 6105</a>. In an emergency, call <a href="tel:112">112</a>.</p>
         <h2>Common questions</h2>
