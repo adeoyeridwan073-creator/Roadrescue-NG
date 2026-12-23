@@ -66,12 +66,9 @@ function getInitialTheme(): Theme {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
 
-function BrandMark({ inverse = false }: { inverse?: boolean }) {
-  return (
-    <span className={`grid size-10 shrink-0 place-items-center rounded-2xl ${inverse ? 'bg-text-white text-brand-forest' : 'bg-accent-500 text-text-white'}`}>
-      <Icon name="road" size={22} />
-    </span>
-  )
+// The logo: the Lekki-Ikoyi Link Bridge. The same file is the browser tab and home-screen icon.
+function BrandMark() {
+  return <img alt="" className="size-10 shrink-0" height={40} src={`${import.meta.env.BASE_URL}roadrescue-mark.svg`} width={40} />
 }
 
 function AppHeader({
