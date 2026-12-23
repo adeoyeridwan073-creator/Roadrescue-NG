@@ -106,9 +106,9 @@ function ServiceDial({ services, selected, onSelect }: {
     >
       <div className="absolute inset-0" style={{ transform: `rotate(${angle}deg)`, transition }}>
         <svg aria-hidden className="absolute inset-0 size-full" viewBox="0 0 382 382">
-          <circle className="fill-dial-face stroke-dial-rim" cx="191" cy="191" r="187" strokeWidth="4" />
+          <circle className="fill-dial-face stroke-dial-rim" cx="191" cy="191" r="188" strokeWidth="2" />
           {ticks.slice(1).map((tick) => (
-            <path className={tick.major ? 'stroke-text-primary' : 'stroke-dial-tick'} d={`M${tick.from}L${tick.to}`} key={String(tick.from)} strokeWidth={tick.major ? 3 : 1.5} />
+            <path className={tick.major ? 'stroke-text-primary' : 'stroke-dial-tick'} d={`M${tick.from}L${tick.to}`} key={String(tick.from)} strokeWidth={tick.major ? 2 : 1} />
           ))}
         </svg>
         {services.map((item, index) => {
@@ -126,7 +126,7 @@ function ServiceDial({ services, selected, onSelect }: {
               style={{ transform: `rotate(${place}deg) translateY(-32.7cqw) rotate(${-place - angle}deg)`, transition }}
               type="button"
             >
-              <span className={cx('dial-light-icon', on || allLit ? `lamp-${item.lamp}` : 'text-text-tertiary', on && 'scale-118')}><WarningLight className="size-full" id={item.id} /></span>
+              <span className={cx('dial-light-icon', on || allLit ? 'text-text-primary' : 'text-text-tertiary', on && 'scale-118')}><WarningLight className="size-full" id={item.id} /></span>
               <span className={on || allLit ? 'text-text-primary' : 'text-text-secondary'}>{item.short}</span>
             </button>
           )
@@ -136,7 +136,7 @@ function ServiceDial({ services, selected, onSelect }: {
         <path className="fill-action stroke-background-full" d="M2 2h30L17 24z" strokeLinejoin="round" strokeWidth="3" />
       </svg>
       <div aria-live="polite" className="dial-hub">
-        <WarningLight className={cx('size-[12.5cqw]', `lamp-${service.lamp}`)} id={service.id} />
+        <WarningLight className="size-[12.5cqw]" id={service.id} />
         <strong className="text-[7cqw] font-bold leading-[1.05]">{service.short}</strong>
         <span className="whitespace-nowrap text-[4.7cqw] font-semibold leading-none text-text-secondary">{thousands(service.estimateMin)} to {thousands(service.estimateMax)}</span>
       </div>

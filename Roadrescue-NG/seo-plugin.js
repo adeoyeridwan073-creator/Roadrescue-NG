@@ -53,7 +53,7 @@ export default function seo() {
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="The Lekki-Ikoyi Link Bridge drawn in white and amber, with the words: Broken down in Lagos? Help with the price agreed first." />
+    <meta property="og:image:alt" content="The Lekki-Ikoyi Link Bridge drawn in white on black, with the words: Broken down in Lagos? Help with the price agreed first." />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">${JSON.stringify(structuredData).replace(/</g, '\\u003c')}</script>`
       const words = `<main style="max-width:60rem;margin:0 auto;padding:1.5rem;font-family:sans-serif">

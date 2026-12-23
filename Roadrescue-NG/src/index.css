@@ -102,9 +102,8 @@ input {
   align-items: center;
   justify-content: center;
   gap: 1cqw;
-  border: 3px solid var(--color-dial-rim);
   border-radius: 50%;
-  background: var(--color-background-full);
+  background: var(--color-background-secondary-default);
   text-align: center;
   pointer-events: none;
 }
@@ -112,10 +111,6 @@ input {
 /* The square around the turning dial sticks out at 45 degrees. Don't let it widen the page. */
 #root { overflow-x: clip; }
 
-.lamp-amber { color: var(--color-lamp-amber); }
-.lamp-red { color: var(--color-lamp-red); }
-.lamp-green { color: var(--color-lamp-green); }
-.lamp-blue { color: var(--color-lamp-blue); }
 
 .bg-button-primary {
   background: var(--color-action) !important;

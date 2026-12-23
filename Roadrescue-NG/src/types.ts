@@ -37,7 +37,6 @@ export type Service = {
   id: string
   name: string
   short: string
-  lamp: 'amber' | 'red' | 'green' | 'blue'
   icon: IconName
   estimateMin: number
   estimateMax: number

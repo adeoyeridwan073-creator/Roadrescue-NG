@@ -40,11 +40,11 @@ function PriceGauge({ service }: { service: Service }) {
   return (
     <div className="relative mx-auto w-full max-w-[390px]">
       <svg aria-label={`Price dial from 0 to 50 thousand naira. ${low} to ${high} thousand is lit.`} className="block w-full" role="img" viewBox="8 8 374 290">
-        <path className="stroke-dial-rim" d={arc(178)} fill="none" strokeWidth="3" />
-        <path className="stroke-action" d={arc(161)} fill="none" pathLength={LIMIT} strokeWidth="18" style={{ strokeDasharray: `0 ${low} ${lit ? high - low : 0} 100`, transition: 'stroke-dasharray .7s ease-out' }} />
+        <path className="stroke-dial-rim" d={arc(178)} fill="none" strokeWidth="1.5" />
         {ticks.map((tick) => (
-          <path className={tick.major ? 'stroke-text-primary' : 'stroke-dial-tick'} d={`M${tick.from}L${tick.to}`} key={String(tick.from)} strokeWidth={tick.major ? 3 : 1.5} />
+          <path className={tick.major ? 'stroke-text-primary' : 'stroke-dial-tick'} d={`M${tick.from}L${tick.to}`} key={String(tick.from)} strokeWidth={tick.major ? 2 : 1} />
         ))}
+        <path className="stroke-action" d={arc(161)} fill="none" pathLength={LIMIT} strokeWidth="18" style={{ strokeDasharray: `0 ${low} ${lit ? high - low : 0} 100`, transition: 'stroke-dasharray .7s ease-out' }} />
         <g style={{ transformOrigin: `${CENTRE}px ${CENTRE}px`, transform: `rotate(${angleOf(needle.at)}deg)`, transition: needle.ms ? `transform ${needle.ms}ms cubic-bezier(.35,.9,.35,1)` : 'none' }}>
           <path className="fill-needle" d={`M${CENTRE + 62} ${CENTRE - 5}L${CENTRE + 162} ${CENTRE}L${CENTRE + 62} ${CENTRE + 5}z`} />
         </g>
@@ -53,7 +53,7 @@ function PriceGauge({ service }: { service: Service }) {
           return <text className="fill-text-primary stroke-background-full text-[1.25rem] font-semibold" key={value} paintOrder="stroke" strokeLinejoin="round" strokeWidth="7" textAnchor="middle" x={x} y={Number(y) + 7}>{value}</text>
         })}
       </svg>
-      <WarningLight className={`absolute left-1/2 top-[64.5%] size-[22%] -translate-x-1/2 -translate-y-1/2 lamp-${service.lamp}`} id={service.id} />
+      <WarningLight className="absolute left-1/2 top-[64.5%] size-[22%] -translate-x-1/2 -translate-y-1/2" id={service.id} />
     </div>
   )
 }
