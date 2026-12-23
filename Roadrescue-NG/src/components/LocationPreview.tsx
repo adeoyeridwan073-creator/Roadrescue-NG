@@ -21,7 +21,7 @@ function LocationPreview({ locationStatus }: { locationStatus: LocationStatus })
           {isLocating ? 'Finding your location' : locationStatus === 'map' ? 'Map pin ready' : locationStatus === 'gps' ? 'GPS location ready' : 'Add a pickup point'}
         </strong>
         <small className="text-caption-1-regular text-text-secondary">
-          {isLocating ? 'Waiting for your device…' : hasLocation ? 'Coordinates stay on this device in this preview' : 'Road, area or nearby bus stop'}
+          {isLocating ? 'Waiting for your device…' : hasLocation ? 'Shared only when you send your request' : 'Road, area or nearby bus stop'}
         </small>
       </span>
       <span className="hidden shrink-0 rounded-full bg-background-primary-default px-2.5 py-1 text-caption-1-medium text-text-secondary sm:inline-flex">

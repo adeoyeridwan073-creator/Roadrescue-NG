@@ -2,12 +2,10 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import {
   RiArrowLeftLine,
   RiArrowRightLine,
-  RiFileList3Line,
   RiMoonLine,
   RiPhoneLine,
   RiSearchLine,
   RiSunLine,
-  RiUser3Line,
 } from '@remixicon/react'
 import { Button } from '@/components/base/buttons/button'
 import { Input } from '@/components/base/input/input'
@@ -15,24 +13,18 @@ import { RadioGroup } from '@/components/base/radio/radio'
 import Icon from './components/Icon'
 import LocationPreview from './components/LocationPreview'
 import RoadsidePhoto from './components/RoadsidePhoto'
-import RequestPreviewButton from './components/RequestPreviewButton'
 import ServiceCard from './components/ServiceCard'
-import StatusTimeline from './components/StatusTimeline'
 import WhatsAppFloat from './components/WhatsAppFloat'
-import { responders } from './data/responders'
+import AccountScreen from './components/AccountScreen'
+import BottomNav from './components/BottomNav'
+import ChoiceChips from './components/ChoiceChips'
+import HistoryScreen from './components/HistoryScreen'
+import SosSheet from './components/SosSheet'
+import { services } from './data/services'
+import { loadProfile, loadRequests, mapsLink, saveProfile, saveRequests, whatsappLink, type Profile, type RescueRequest, type SavedRequest } from './lib/request'
 import type { GpsCoordinates, IconName, LocationStatus, Service, Theme } from './types'
 
 const LocationPickerMap = lazy(() => import('./components/LocationPickerMap'))
-
-const services: Service[] = [
-  { id: 'tyre', name: 'Flat tyre', icon: 'wheel', estimateMin: 8000, estimateMax: 15000 },
-  { id: 'battery', name: 'Battery', icon: 'battery', estimateMin: 7000, estimateMax: 18000 },
-  { id: 'engine', name: 'Engine trouble', icon: 'engine', estimateMin: 10000, estimateMax: 25000 },
-  { id: 'fuel', name: 'Fuel delivery', icon: 'fuel', estimateMin: 5000, estimateMax: 12000 },
-  { id: 'tow', name: 'Towing', icon: 'tow', estimateMin: 15000, estimateMax: 45000 },
-  { id: 'lockout', name: 'Locked out', icon: 'key', estimateMin: 6000, estimateMax: 15000 },
-  { id: 'accident', name: 'Accident help', icon: 'shield', estimateMin: 10000, estimateMax: 30000 },
-]
 
 const vehicleTypes = [
   { id: 'sedan', label: 'Sedan', short: 'Car' },
@@ -41,19 +33,16 @@ const vehicleTypes = [
   { id: 'truck', label: 'Truck', short: 'Truck' },
 ] as const
 
-const responderAvatarColors = [
-  'bg-accent-100 text-accent-800 dark:bg-accent-900 dark:text-accent-100',
-  'bg-gold-light text-brand-forest dark:bg-gold-dark dark:text-text-white',
-  'bg-background-tertiary-default text-text-secondary',
-  'bg-status-success-bg text-status-success-text',
-  'bg-accent-200 text-accent-900 dark:bg-accent-800 dark:text-accent-100',
-  'bg-emergency-red text-text-white',
-] as const
+const paymentOptions = ['Bank transfer', 'Cash', 'POS'] as const
 
 type VehicleType = (typeof vehicleTypes)[number]['id']
-type Screen = 'home' | 'request' | 'history' | 'wallet' | 'profile' | 'preview'
+type Screen = 'home' | 'request' | 'history' | 'profile' | 'sent'
+type MainScreen = 'home' | 'history' | 'profile'
 type RequestStep = 1 | 2 | 3
 type LocationMode = 'gps' | 'manual'
+type RequestDetails = { option: string; issue: string; when: 'now' | 'later'; time: string; payment: string }
+
+const emptyDetails: RequestDetails = { option: '', issue: '', when: 'now', time: '', payment: 'Bank transfer' }
 
 function formatNaira(amount: number) {
   return `₦${amount.toLocaleString('en-NG')}`
@@ -69,10 +58,6 @@ function startingPrice(service: Service) {
 
 function vehicleLabel(vehicleType: VehicleType) {
   return vehicleTypes.find((vehicle) => vehicle.id === vehicleType)?.label ?? 'Sedan'
-}
-
-function vehicleHint(vehicleType: VehicleType) {
-  return vehicleType === 'bus' ? 'Bus / van' : vehicleLabel(vehicleType)
 }
 
 function getInitialTheme(): Theme {
@@ -98,6 +83,7 @@ function AppHeader({
   onPidginToggle,
   onLocationClick,
   onNavigate,
+  onSos,
 }: {
   theme: Theme
   locationLabel: string
@@ -106,12 +92,12 @@ function AppHeader({
   onThemeToggle: () => void
   onPidginToggle: () => void
   onLocationClick: () => void
-  onNavigate: (screen: 'home' | 'history' | 'wallet' | 'profile') => void
+  onNavigate: (screen: MainScreen) => void
+  onSos: () => void
 }) {
-  const navItems: { id: 'home' | 'history' | 'wallet' | 'profile'; label: string }[] = [
+  const navItems: { id: MainScreen; label: string }[] = [
     { id: 'home', label: 'Home' },
-    { id: 'history', label: 'History' },
-    { id: 'wallet', label: 'Payments' },
+    { id: 'history', label: 'My requests' },
     { id: 'profile', label: 'Account' },
   ]
 
@@ -128,11 +114,11 @@ function AppHeader({
             <span className="hidden text-caption-2-regular text-text-secondary sm:block">Roadside help, without the runaround</span>
           </span>
         </a>
-        <nav className="order-3 -mx-4 flex w-[calc(100%+2rem)] gap-1 overflow-x-auto border-t border-separator-border px-3 pt-2 sm:-mx-6 sm:w-[calc(100%+3rem)] sm:px-5 lg:order-none lg:mx-0 lg:w-auto lg:flex-1 lg:justify-center lg:overflow-visible lg:border-0 lg:px-0 lg:pt-0" aria-label="Main navigation">
+        <nav className="hidden flex-1 justify-center gap-1 lg:flex" aria-label="Main navigation">
           {navItems.map((item) => (
             <button
-              aria-current={screen === item.id || (item.id === 'home' && (screen === 'request' || screen === 'preview')) ? 'page' : undefined}
-              className={`shrink-0 rounded-lg px-3 py-2 text-caption-1-semibold transition ${screen === item.id || (item.id === 'home' && (screen === 'request' || screen === 'preview')) ? 'bg-accent-50 text-accent-700 dark:bg-accent-950 dark:text-accent-200' : 'text-text-secondary hover:bg-background-secondary-default hover:text-text-primary'}`}
+              aria-current={screen === item.id || (item.id === 'home' && (screen === 'request' || screen === 'sent')) ? 'page' : undefined}
+              className={`shrink-0 rounded-lg px-3 py-2 text-caption-1-semibold transition ${screen === item.id || (item.id === 'home' && (screen === 'request' || screen === 'sent')) ? 'bg-accent-50 text-accent-700 dark:bg-accent-950 dark:text-accent-200' : 'text-text-secondary hover:bg-background-secondary-default hover:text-text-primary'}`}
               key={item.id}
               onClick={() => onNavigate(item.id)}
               type="button"
@@ -171,10 +157,7 @@ function AppHeader({
             type="button"
             variant="secondary"
           />
-          <a className="hidden min-h-10 items-center gap-1.5 rounded-xl bg-emergency-red px-3 text-caption-1-semibold text-text-white no-underline sm:inline-flex" href="tel:112">
-            <RiPhoneLine aria-hidden className="size-4" />
-            112
-          </a>
+          <button className="hidden min-h-10 items-center rounded-xl bg-emergency-red px-4 text-body-medium font-bold text-text-white lg:inline-flex" onClick={onSos} type="button">SOS</button>
         </div>
       </div>
     </header>
@@ -191,6 +174,7 @@ function HomeScreen({
   locationError,
   onUseLocation,
   onMapLocationChange,
+  onSos,
   pidgin,
 }: {
   onStart: () => void
@@ -202,6 +186,7 @@ function HomeScreen({
   locationError: string
   onUseLocation: () => void
   onMapLocationChange: (coordinates: GpsCoordinates) => void
+  onSos: () => void
   pidgin: boolean
 }) {
   const [search, setSearch] = useState('')
@@ -214,12 +199,12 @@ function HomeScreen({
       <section className="relative overflow-hidden rounded-3xl bg-brand-forest p-5 text-text-white sm:p-8 lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(360px,.95fr)] lg:items-center lg:gap-10 lg:p-10">
         <div className="pointer-events-none absolute inset-0 bg-grid opacity-40" />
         <div className="relative py-2 lg:py-6">
-          <p className="text-caption-1-semibold tracking-wider text-gold-light">ROADSIDE ASSISTANCE ACROSS NIGERIA</p>
+          <p className="text-caption-1-semibold tracking-wider text-gold-light">ROADSIDE HELP IN LAGOS</p>
           <h1 className="mt-3 max-w-xl font-display text-title-1-semibold leading-tight text-text-white sm:text-display-3-bold">
             {pidgin ? 'Car wahala?' : 'Car trouble?'}
           </h1>
           <p className="mt-3 max-w-lg text-body-regular leading-7 text-text-white/75">
-            {pidgin ? 'We go sort am sharp-sharp.' : 'Find the right help, without the guesswork.'}
+            {pidgin ? 'Pick wetin you need, share where you dey, send am to us for WhatsApp.' : 'Pick a service, share your location and send it to our dispatcher on WhatsApp.'}
           </p>
           <Input
             aria-label="Search roadside services"
@@ -233,11 +218,9 @@ function HomeScreen({
           />
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <button className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-accent-500 px-4 text-body-medium text-text-white transition hover:bg-accent-600" onClick={onStart} type="button">
-              Explore services <RiArrowRightLine aria-hidden className="size-4" />
+              Get help now <RiArrowRightLine aria-hidden className="size-4" />
             </button>
-            <a className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-text-white/20 px-4 text-body-medium text-text-white no-underline hover:bg-text-white/10" href="tel:112">
-              <RiPhoneLine aria-hidden className="size-4 text-gold-light" /> Emergency · 112
-            </a>
+            
           </div>
         </div>
         <div className="relative mt-5 lg:mt-0">
@@ -250,11 +233,11 @@ function HomeScreen({
           <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-emergency-red text-body-medium font-bold text-text-white">SOS</span>
           <span className="min-w-0 flex-1">
             <strong className="block text-body-medium text-text-primary">{pidgin ? 'Emergency? Accident?' : 'Need emergency services?'}</strong>
-            <small className="text-caption-1-regular text-text-secondary">For immediate danger, call Nigeria’s emergency line.</small>
+            <small className="text-caption-1-regular text-text-secondary">If anyone is hurt or in danger, call before anything else.</small>
           </span>
-          <a className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl bg-emergency-red px-4 text-body-medium font-bold text-text-white no-underline hover:opacity-90" href="tel:112">
-            <RiPhoneLine aria-hidden className="size-4" /> Call 112
-          </a>
+          <button className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl bg-emergency-red px-4 text-body-medium font-bold text-text-white hover:opacity-90" onClick={onSos} type="button">
+            <RiPhoneLine aria-hidden className="size-4" /> Numbers
+          </button>
         </div>
       </section>
 
@@ -290,7 +273,7 @@ function HomeScreen({
           </p>
         )}
         <p className="mt-2.5 text-caption-2-regular leading-5 text-text-tertiary">
-          Estimates are a guide. Confirm the final cost with a provider before work begins.
+          Prices are a guide. Our dispatcher confirms the final price with you before anyone sets off.
         </p>
       </section>
 
@@ -303,7 +286,7 @@ function HomeScreen({
             </span>
             <div className="min-w-0 flex-1">
               <h2 className="text-body-medium text-text-primary" id="vehicle-size-heading">Vehicle size</h2>
-              <p className="text-caption-2-regular text-text-secondary">Optional · share with your provider</p>
+              <p className="text-caption-2-regular text-text-secondary">Added to your request</p>
             </div>
           </div>
           <div className="mt-3 grid grid-cols-4 gap-1.5" role="group" aria-label="Vehicle size">
@@ -321,55 +304,6 @@ function HomeScreen({
           </div>
         </div>
       </section>
-
-      <section aria-labelledby="responders-heading">
-        <div className="mb-3 flex items-end justify-between gap-3">
-          <div>
-            <p className="text-caption-1-semibold tracking-wider text-accent-700 dark:text-accent-300">AVAILABLE NOW</p>
-            <h2 className="mt-1 text-title-3-semibold text-text-primary" id="responders-heading">Responders near you</h2>
-          </div>
-          <span className="mb-0.5 shrink-0 rounded-full bg-status-success-bg px-2.5 py-1 text-caption-2-semibold text-status-success-text">
-            {responders.length} listed
-          </span>
-        </div>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
-          {responders.map((responder, index) => (
-            <article
-              className="rounded-2xl border border-border-button-default bg-background-primary-default p-4 shadow-card"
-              key={responder.plate}
-            >
-              <div className="flex items-center gap-2.5">
-                <span className={`grid size-10 shrink-0 place-items-center rounded-xl text-caption-1-semibold ${responderAvatarColors[index % responderAvatarColors.length]}`}>
-                  {responder.name.split(' ').map((part) => part[0]).join('')}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <h3 className="truncate text-caption-1-semibold text-text-primary">{responder.name}</h3>
-                  <p className="truncate text-caption-2-regular text-text-secondary">{responder.company}</p>
-                </div>
-              </div>
-              <div className="mt-3 flex items-center gap-1.5 text-caption-2-medium text-text-secondary">
-                <Icon name="tow" size={15} className="shrink-0 text-foreground-icon-secondary" />
-                <span className="truncate">{responder.vehicle}</span>
-              </div>
-              <div className="mt-1.5 flex items-center justify-between gap-2">
-                <span className="rounded-md bg-background-secondary-default px-2 py-1 text-caption-2-semibold text-text-secondary">{responder.plate}</span>
-                <span className="inline-flex items-center gap-1 text-caption-2-semibold text-text-primary">
-                  <Icon name="star" size={13} className="text-gold-dark dark:text-gold-light" />
-                  {responder.rating.toFixed(1)}
-                </span>
-              </div>
-              <div className="mt-2.5 flex items-center justify-between border-t border-separator-border pt-2.5 text-caption-2-medium text-text-secondary">
-                <span>{responder.distanceKm} km away</span>
-                <span className="text-accent-700 dark:text-accent-300">{responder.etaMinutes} min ETA</span>
-              </div>
-            </article>
-          ))}
-        </div>
-        <p className="pt-2 text-caption-2-regular leading-5 text-text-tertiary">
-          Demo responder and vehicle availability from the supplied reference.
-        </p>
-      </section>
-      </div>
 
       <section aria-label="Location reference">
         <div className="rounded-2xl border border-border-button-default bg-background-primary-default p-4 shadow-card">
@@ -408,7 +342,7 @@ function HomeScreen({
               </span>
               <a
                 className="inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2 text-caption-1-semibold text-accent-700 no-underline hover:bg-background-primary-default dark:text-accent-300"
-                href={`https://www.google.com/maps/search/?api=1&query=${gpsCoordinates.latitude},${gpsCoordinates.longitude}`}
+                href={mapsLink(gpsCoordinates)}
                 rel="noreferrer"
                 target="_blank"
               >
@@ -418,12 +352,13 @@ function HomeScreen({
             </div>
           )}
           <p className="mt-2 text-caption-2-regular leading-5 text-text-tertiary">
-            Map data © OpenStreetMap contributors. Pin selections stay in this app.
+            Map data © OpenStreetMap contributors. Your pin is shared only when you send a request.
           </p>
         </div>
       </section>
+      </div>
 
-      <section className="px-4 pt-5" aria-labelledby="how-heading">
+      <section aria-labelledby="how-heading">
         <div className="relative overflow-hidden rounded-2xl bg-ink p-4 text-text-white">
           <div className="pointer-events-none absolute inset-0 bg-grid opacity-40" />
           <p className="relative text-body-medium" id="how-heading">How RoadRescue works</p>
@@ -431,8 +366,8 @@ function HomeScreen({
             {([
               { icon: 'wheel', label: 'Pick service' },
               { icon: 'pin', label: 'Share location' },
-              { icon: 'receipt', label: 'Check estimate' },
-              { icon: 'shield', label: 'Agree price' },
+              { icon: 'whatsapp', label: 'Send on WhatsApp' },
+              { icon: 'shield', label: 'Agree the price' },
             ] satisfies { icon: IconName; label: string }[]).map((item, index) => (
               <li className="min-w-0" key={item.icon}>
                 <span className={`mx-auto grid size-9 place-items-center rounded-xl ${index === 3 ? 'bg-gold text-ink' : 'bg-accent-500 text-text-white'}`}>
@@ -443,7 +378,7 @@ function HomeScreen({
             ))}
           </ol>
           <p className="relative mt-3 rounded-xl border border-text-white/10 bg-text-white/[.06] p-3 text-caption-2-regular leading-5 text-text-white/65">
-            Demo preview · no request or location is sent to a provider.
+            A real person reads your request, confirms the price and arrival time, then sends help.
           </p>
         </div>
       </section>
@@ -455,6 +390,11 @@ function RequestScreen({
   step,
   selectedService,
   vehicleType,
+  onVehicleTypeChange,
+  details,
+  onDetailsChange,
+  sendHref,
+  onSend,
   onSelectService,
   locationMode,
   onLocationModeChange,
@@ -474,6 +414,11 @@ function RequestScreen({
   step: RequestStep
   selectedService: Service | null
   vehicleType: VehicleType
+  onVehicleTypeChange: (vehicleType: VehicleType) => void
+  details: RequestDetails
+  onDetailsChange: (change: Partial<RequestDetails>) => void
+  sendHref: string
+  onSend: () => void
   onSelectService: (service: Service) => void
   locationMode: LocationMode
   onLocationModeChange: (mode: LocationMode) => void
@@ -490,11 +435,11 @@ function RequestScreen({
   onContinue: () => void
   onClose: () => void
 }) {
-  const stepTitles = ['Choose service', 'Pickup location', 'Review estimate']
+  const stepTitles = ['Choose service', 'Pickup location', 'Check and send']
   const stepCopy = [
     'Pick the kind of help you need on the road.',
     'Share a pin or describe the nearest landmark.',
-    'Check the details and price range before continuing.',
+    'Check everything, then send it to our dispatcher on WhatsApp.',
   ]
 
   return (
@@ -520,6 +465,7 @@ function RequestScreen({
             aria-label="Close request"
             onClick={onClose}
             type="button"
+            variant="secondary"
           >
             <span aria-hidden="true" className="text-xl leading-none">×</span>
           </Button>
@@ -555,13 +501,37 @@ function RequestScreen({
               ))}
             </RadioGroup>
             {selectedService && (
+              <div className="grid gap-5 rounded-2xl border border-border-button-default bg-background-primary-default p-4">
+                <ChoiceChips label="What exactly is wrong?" onChange={(option) => onDetailsChange({ option })} options={selectedService.options} value={details.option} />
+                <label className="grid gap-2 text-body-medium text-text-primary">
+                  Anything we should know? (optional)
+                  <textarea
+                    className="min-h-20 w-full rounded-xl border border-border-button-default bg-background-primary-default p-3 text-body-regular text-text-primary placeholder:text-text-placeholder focus-visible:outline-2 focus-visible:outline-border-focus-ring"
+                    maxLength={300}
+                    onChange={(event) => onDetailsChange({ issue: event.target.value })}
+                    placeholder="e.g. No spare tyre, 2 children in the car"
+                    value={details.issue}
+                  />
+                </label>
+                <ChoiceChips
+                  label="Vehicle size"
+                  onChange={(label) => {
+                    const vehicle = vehicleTypes.find((option) => option.label === label)
+                    if (vehicle) onVehicleTypeChange(vehicle.id)
+                  }}
+                  options={vehicleTypes.map((vehicle) => vehicle.label)}
+                  value={vehicleLabel(vehicleType)}
+                />
+              </div>
+            )}
+            {selectedService && (
               <div className="rounded-2xl border border-safety-yellow/40 bg-safety-yellow/10 p-3.5">
                 <div className="flex items-center gap-2.5">
                   <Icon name={selectedService.icon} size={19} className="text-brand-forest dark:text-safety-yellow" />
                   <span className="text-body-medium text-text-primary">{selectedService.name}</span>
                   <strong className="ml-auto text-body-medium text-text-primary">{priceRange(selectedService)}</strong>
                 </div>
-                <p className="mt-2 text-caption-1-regular leading-5 text-text-secondary">Estimate only. A provider must confirm the final price with you before any work begins.</p>
+                <p className="mt-2 text-caption-1-regular leading-5 text-text-secondary">A guide only. Bigger vehicles and longer distances can cost more. We confirm the price before anyone sets off.</p>
               </div>
             )}
           </>
@@ -594,7 +564,7 @@ function RequestScreen({
                   <Icon name="gps" size={27} />
                 </span>
                 <h2 className="mt-3 text-title-3-semibold text-text-primary">Use your current location</h2>
-                <p className="mt-1 text-caption-1-regular leading-5 text-text-secondary">Your browser will ask permission. Coordinates stay on this device in this preview.</p>
+                <p className="mt-1 text-caption-1-regular leading-5 text-text-secondary">Your browser will ask permission. It's shared with us only when you send the request.</p>
                 <Button
                   className="mt-4 min-h-11 w-full rounded-xl"
                   disabled={locationStatus === 'loading'}
@@ -626,18 +596,6 @@ function RequestScreen({
                   value={pickupLocation}
                   autoComplete="street-address"
                 />
-                <Input
-                  className="w-full"
-                  fieldClassName="!h-11 !rounded-xl !bg-background-primary-default !ring-1 !ring-border-button-default focus-within:!ring-2 focus-within:!ring-border-focus-ring"
-                  hint="Optional — helps someone find you."
-                  id="landmark"
-                  label="Nearby landmark"
-                  onChange={onLandmarkChange}
-                  placeholder="e.g. Opposite the fuel station"
-                  type="text"
-                  value={landmark}
-                  autoComplete="off"
-                />
               </div>
             )}
             {locationMode === 'gps' && locationError && (
@@ -645,6 +603,20 @@ function RequestScreen({
                 {locationError} <button className="font-semibold underline underline-offset-2" onClick={() => onLocationModeChange('manual')} type="button">Enter it manually</button>
               </div>
             )}
+            <div className="rounded-2xl border border-border-button-default bg-background-primary-default p-4">
+                <Input
+                  className="w-full"
+                  fieldClassName="!h-11 !rounded-xl !bg-background-primary-default !ring-1 !ring-border-button-default focus-within:!ring-2 focus-within:!ring-border-focus-ring"
+                  hint="Helps us find you faster."
+                  id="landmark"
+                  label="Nearby landmark (optional)"
+                  onChange={onLandmarkChange}
+                  placeholder="e.g. Opposite the fuel station"
+                  type="text"
+                  value={landmark}
+                  autoComplete="off"
+                />
+            </div>
             <LocationPreview locationStatus={locationStatus} />
           </>
         )}
@@ -658,7 +630,7 @@ function RequestScreen({
                   <Icon name={selectedService.icon} size={21} />
                 </span>
                 <span className="grid min-w-0 flex-1 gap-1">
-                  <strong className="text-body-medium text-text-primary">{selectedService.name}</strong>
+                  <strong className="text-body-medium text-text-primary">{selectedService.name}{details.option ? ` · ${details.option}` : ''}</strong>
                   <small className="break-words text-caption-1-regular text-text-secondary">
                     {locationMode === 'gps' && gpsCoordinates
                       ? `GPS · ${gpsCoordinates.latitude.toFixed(4)}, ${gpsCoordinates.longitude.toFixed(4)}`
@@ -672,20 +644,28 @@ function RequestScreen({
                 <strong className="text-body-medium text-text-primary">{priceRange(selectedService)}</strong>
               </div>
               <div className="mt-3 flex items-start justify-between gap-4">
-                <span className="text-caption-1-regular text-text-secondary">Vehicle size · optional</span>
-                <strong className="text-body-medium text-text-primary">{vehicleHint(vehicleType)}</strong>
+                <span className="text-caption-1-regular text-text-secondary">Vehicle size</span>
+                <strong className="text-body-medium text-text-primary">{vehicleLabel(vehicleType)}</strong>
               </div>
             </div>
-            <div className="flex items-start gap-2.5 rounded-2xl border border-safety-yellow/40 bg-safety-yellow/10 p-3.5">
-              <Icon name="receipt" size={18} className="mt-0.5 shrink-0 text-brand-forest dark:text-safety-yellow" />
-              <p className="text-caption-1-regular leading-5 text-text-secondary">
-                This is a price guide, not a quote. Agree the exact cost directly with your provider before work starts.
-              </p>
+            <div className="grid gap-5 rounded-2xl border border-border-button-default bg-background-primary-default p-4">
+              <ChoiceChips label="When do you need help?" onChange={(choice) => onDetailsChange({ when: choice === 'Now' ? 'now' : 'later' })} options={['Now', 'Later']} value={details.when === 'now' ? 'Now' : 'Later'} />
+              {details.when === 'later' && (
+                <label className="grid gap-2 text-body-medium text-text-primary">
+                  Day and time
+                  <input
+                    className="min-h-11 w-full rounded-xl border border-border-button-default bg-background-primary-default px-3 text-body-regular text-text-primary focus-visible:outline-2 focus-visible:outline-border-focus-ring"
+                    onChange={(event) => onDetailsChange({ time: event.target.value })}
+                    type="datetime-local"
+                    value={details.time}
+                  />
+                </label>
+              )}
+              <ChoiceChips label="How would you like to pay?" onChange={(payment) => onDetailsChange({ payment })} options={paymentOptions} value={details.payment} />
             </div>
-            <div className="rounded-2xl border border-accent-200 bg-accent-50 p-3.5 dark:border-accent-800 dark:bg-accent-950">
-              <p className="text-body-medium text-text-primary">Demo preview only</p>
-              <p className="mt-1 text-caption-1-regular leading-5 text-text-secondary">Continuing will not send this request, share your location or contact a roadside provider.</p>
-            </div>
+            <p className="text-caption-1-regular leading-5 text-text-secondary">
+              Nothing is paid here. WhatsApp opens with your request filled in, including your location. Press send there, and we reply with the price and arrival time.
+            </p>
           </>
         )}
       </div>
@@ -706,132 +686,44 @@ function RequestScreen({
             Continue
           </Button>
         ) : (
-          <RequestPreviewButton disabled={!canContinue} onClick={onContinue} />
+          canContinue ? (
+            <a className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-brand-whatsapp px-4 text-body-medium font-bold text-text-white no-underline hover:bg-brand-whatsapp-hover" href={sendHref} onClick={onSend} rel="noreferrer" target="_blank">
+              <Icon name="whatsapp" size={20} /> Send request on WhatsApp
+            </a>
+          ) : (
+            <Button className="min-h-12 flex-1 rounded-xl" disabled type="button" variant="primary">Choose a day and time first</Button>
+          )
         )}
       </div>
     </section>
   )
 }
 
-function PreviewScreen({ service, vehicleType, location, onNewRequest }: { service: Service; vehicleType: VehicleType; location: string; onNewRequest: () => void }) {
+function SentScreen({ request, onNewRequest, onHistory }: { request: RescueRequest; onNewRequest: () => void; onHistory: () => void }) {
+  const next = [
+    'Press send in WhatsApp. We only get your request after you do.',
+    'Our dispatcher replies with the price and arrival time.',
+    'If you agree, help sets off. Agree with us how and when you pay.',
+  ]
+
   return (
-    <section className="mx-auto max-w-4xl space-y-4 py-5" aria-labelledby="preview-heading" aria-live="polite">
-      <div className="rounded-2xl border border-accent-200 bg-accent-50 p-4 dark:border-accent-800 dark:bg-accent-950">
-        <span className="inline-flex items-center gap-2 text-caption-1-semibold tracking-wider text-accent-700 dark:text-accent-300">
-          <Icon name="info" size={16} />
-          PREVIEW ONLY · NOT SENT
-        </span>
-        <h1 className="mt-2 text-title-2-semibold text-text-primary" id="preview-heading">Your details are ready.</h1>
-        <p className="mt-1 text-body-regular leading-6 text-text-secondary">No mechanic was contacted, and your location was not shared.</p>
-      </div>
-      <div className="rounded-2xl border border-border-button-default bg-background-primary-default p-4">
-        <p className="text-caption-1-semibold tracking-wider text-text-secondary">YOUR REQUEST</p>
-        <div className="mt-3 flex items-center gap-3">
-          <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-background-secondary-default text-accent-700 dark:text-accent-300">
-            <Icon name={service.icon} size={22} />
-          </span>
-          <span className="grid min-w-0 flex-1 gap-0.5">
-            <strong className="text-body-medium text-text-primary">{service.name}</strong>
-            <small className="break-words text-caption-1-regular text-text-secondary">{location}</small>
-            <small className="text-caption-2-regular text-text-tertiary">{vehicleHint(vehicleType)}</small>
-          </span>
-          <strong className="text-caption-1-semibold text-text-primary">{priceRange(service)}</strong>
-        </div>
-      </div>
-      <div className="rounded-2xl border border-border-button-default bg-background-primary-default p-4">
-        <h2 className="mb-4 text-body-medium text-text-primary">What happens next</h2>
-        <StatusTimeline />
-      </div>
-      <a className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-emergency-red px-4 text-body-medium text-text-white no-underline" href="tel:112">
-        <RiPhoneLine aria-hidden className="size-4" />
-        Immediate danger? Call 112
+    <section className="mx-auto max-w-3xl space-y-4 py-2" aria-labelledby="sent-heading">
+      <h1 className="text-title-1-semibold text-text-primary" id="sent-heading">Now press send in WhatsApp</h1>
+      <p className="text-body-regular leading-6 text-text-secondary">{request.service}{request.option ? ` · ${request.option}` : ''} · price guide {request.estimate}</p>
+      <ol className="grid list-none gap-3 rounded-2xl border border-border-button-default bg-background-primary-default p-4">
+        {next.map((item, index) => (
+          <li className="flex items-start gap-3 text-body-regular leading-6 text-text-primary" key={item}>
+            <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-accent-100 text-caption-1-semibold text-accent-800 dark:bg-accent-900 dark:text-accent-100">{index + 1}</span>
+            {item}
+          </li>
+        ))}
+      </ol>
+      <a className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-whatsapp px-4 text-body-medium font-bold text-text-white no-underline hover:bg-brand-whatsapp-hover" href={whatsappLink(request)} rel="noreferrer" target="_blank">
+        <Icon name="whatsapp" size={20} /> WhatsApp didn't open? Try again
       </a>
-      <Button className="min-h-11 w-full rounded-xl" onClick={onNewRequest} type="button" variant="secondary">
-        Start a new request
-      </Button>
-    </section>
-  )
-}
-
-function EmptyScreen({
-  screen,
-  onStart,
-  onOpenWallet,
-}: {
-  screen: 'history' | 'profile'
-  onStart: () => void
-  onOpenWallet: () => void
-}) {
-  if (screen === 'history') {
-    return (
-      <section className="mx-auto max-w-4xl py-6" aria-labelledby="history-heading">
-        <p className="text-caption-1-semibold tracking-wider text-accent-700 dark:text-accent-300">YOUR ACTIVITY</p>
-        <h1 className="mt-1 text-title-1-semibold text-text-primary" id="history-heading">Request history</h1>
-        <div className="mt-5 rounded-2xl border border-border-button-default bg-background-primary-default p-5 text-center">
-          <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-background-secondary-default text-brand-forest dark:text-accent-300">
-            <RiFileList3Line aria-hidden className="size-6" />
-          </span>
-          <h2 className="mt-3 text-title-3-semibold text-text-primary">No requests yet</h2>
-          <p className="mt-1 text-body-regular leading-6 text-text-secondary">Completed or cancelled requests will appear here when request history is connected.</p>
-          <Button className="mt-4 min-h-11 w-full rounded-xl" onClick={onStart} type="button" variant="primary">Start a request</Button>
-        </div>
-      </section>
-    )
-  }
-
-  return (
-    <section className="mx-auto max-w-4xl py-6" aria-labelledby="account-heading">
-      <p className="text-caption-1-semibold tracking-wider text-accent-700 dark:text-accent-300">YOUR ROADRESCUE</p>
-      <h1 className="mt-1 text-title-1-semibold text-text-primary" id="account-heading">Account</h1>
-      <div className="mt-5 rounded-2xl border border-border-button-default bg-background-primary-default p-5">
-        <span className="grid size-14 place-items-center rounded-2xl bg-background-secondary-default text-brand-forest dark:text-accent-300">
-          <RiUser3Line aria-hidden className="size-6" />
-        </span>
-        <h2 className="mt-3 text-title-3-semibold text-text-primary">Your details stay yours</h2>
-        <p className="mt-1 text-body-regular leading-6 text-text-secondary">Sign-in and saved vehicles are not connected in this demo. You can still review service estimates without creating an account.</p>
-      </div>
-      <button
-        className="mt-3 flex min-h-14 w-full items-center gap-3 rounded-2xl border border-border-button-default bg-background-primary-default px-4 text-left hover:bg-background-primary-hover"
-        onClick={onOpenWallet}
-        type="button"
-      >
-        <Icon name="receipt" size={20} className="text-accent-700 dark:text-accent-300" />
-        <span className="flex-1">
-          <strong className="block text-body-medium text-text-primary">Payment options</strong>
-          <small className="text-caption-1-regular text-text-secondary">Wallet and payments · demo placeholder</small>
-        </span>
-        <RiArrowRightLine aria-hidden className="size-4 text-text-tertiary" />
-      </button>
-      <div className="mt-3 rounded-2xl border border-safety-yellow/40 bg-safety-yellow/10 p-4">
-        <div className="flex items-start gap-3">
-          <Icon name="shield" size={20} className="mt-0.5 shrink-0 text-brand-forest dark:text-safety-yellow" />
-          <div>
-            <h2 className="text-body-medium text-text-primary">Roadside safety</h2>
-            <p className="mt-1 text-caption-1-regular leading-5 text-text-secondary">If safe, move away from traffic, turn on your hazard lights and wait somewhere visible. For immediate danger, call 112.</p>
-            <a className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-xl bg-emergency-red px-3 text-body-medium text-text-white no-underline" href="tel:112">
-              <RiPhoneLine aria-hidden className="size-4" />Call 112
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function WalletScreen({ onBack }: { onBack: () => void }) {
-  return (
-    <section className="mx-auto max-w-4xl py-6" aria-labelledby="wallet-heading">
-      <Button className="min-h-10 rounded-xl" onClick={onBack} type="button" variant="secondary">
-        <span className="inline-flex items-center gap-2"><RiArrowLeftLine aria-hidden className="size-4" />Back to account</span>
-      </Button>
-      <p className="mt-5 text-caption-1-semibold tracking-wider text-accent-700 dark:text-accent-300">PAYMENTS</p>
-      <h1 className="mt-1 text-title-1-semibold text-text-primary" id="wallet-heading">Payment options</h1>
-      <div className="mt-5 rounded-2xl border border-border-button-default bg-background-primary-default p-5">
-        <span className="grid size-14 place-items-center rounded-2xl bg-background-secondary-default text-brand-forest dark:text-accent-300">
-          <Icon name="receipt" size={24} />
-        </span>
-        <h2 className="mt-3 text-title-3-semibold text-text-primary">Payments are not connected</h2>
-        <p className="mt-1 text-body-regular leading-6 text-text-secondary">There is no wallet balance or payment method in this demo. Confirm the final price and payment arrangement directly with a provider before work begins.</p>
+      <div className="grid grid-cols-2 gap-2">
+        <Button className="min-h-11 rounded-xl" onClick={onHistory} type="button" variant="secondary">My requests</Button>
+        <Button className="min-h-11 rounded-xl" onClick={onNewRequest} type="button" variant="secondary">New request</Button>
       </div>
     </section>
   )
@@ -850,6 +742,11 @@ function RescueExperience() {
   const [gpsCoordinates, setGpsCoordinates] = useState<GpsCoordinates | null>(null)
   const [locationStatus, setLocationStatus] = useState<LocationStatus>('idle')
   const [locationError, setLocationError] = useState('')
+  const [details, setDetails] = useState<RequestDetails>(emptyDetails)
+  const [sosOpen, setSosOpen] = useState(false)
+  const [profile, setProfile] = useState<Profile>(loadProfile)
+  const [requests, setRequests] = useState<SavedRequest[]>(loadRequests)
+  const [sentRequest, setSentRequest] = useState<RescueRequest | null>(null)
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -871,10 +768,45 @@ function RescueExperience() {
     ? selectedService !== null
     : step === 2
       ? selectedService !== null && hasLocation
-      : selectedService !== null && hasLocation
-  const previewLocation = locationMode === 'gps' && gpsCoordinates
-    ? `${locationStatus === 'map' ? 'Map pin' : 'GPS'} · ${gpsCoordinates.latitude.toFixed(4)}, ${gpsCoordinates.longitude.toFixed(4)}${landmark.trim() ? ` · ${landmark.trim()}` : ''}`
-    : `${pickupLocation.trim()}${landmark.trim() ? ` · ${landmark.trim()}` : ''}`
+      : selectedService !== null && hasLocation && (details.when === 'now' || details.time !== '')
+  const usesPin = locationMode === 'gps' && gpsCoordinates !== null
+  const currentRequest: RescueRequest | null = selectedService && {
+    service: selectedService.name,
+    option: details.option,
+    issue: details.issue.trim(),
+    vehicle: [vehicleLabel(vehicleType), profile.vehicle, profile.plate].filter(Boolean).join(', '),
+    name: profile.name,
+    place: [usesPin ? '' : pickupLocation.trim(), landmark.trim()].filter(Boolean).join(', '),
+    coordinates: usesPin ? gpsCoordinates : null,
+    estimate: priceRange(selectedService),
+    when: details.when === 'now' ? 'Now' : details.time.replace('T', ' at '),
+    payment: details.payment,
+  }
+
+  function updateDetails(change: Partial<RequestDetails>) {
+    setDetails((current) => ({ ...current, ...change }))
+  }
+
+  function chooseService(service: Service) {
+    if (service.id !== selectedService?.id) updateDetails({ option: '' })
+    setSelectedService(service)
+  }
+
+  function recordSend() {
+    if (!currentRequest) return
+    const saved: SavedRequest = { ...currentRequest, id: `${Date.now()}`, createdAt: new Date().toISOString() }
+    const nextRequests = [saved, ...requests].slice(0, 30)
+    setRequests(nextRequests)
+    saveRequests(nextRequests)
+    setSentRequest(currentRequest)
+    setScreen('sent')
+  }
+
+  function removeRequest(id: string) {
+    const nextRequests = requests.filter((request) => request.id !== id)
+    setRequests(nextRequests)
+    saveRequests(nextRequests)
+  }
 
   function resetRequest() {
     setSelectedService(null)
@@ -885,10 +817,11 @@ function RescueExperience() {
     setGpsCoordinates(null)
     setLocationStatus('idle')
     setLocationError('')
+    setDetails(emptyDetails)
   }
 
   function startRequest(service?: Service, nextStep: RequestStep = 1) {
-    if (service) setSelectedService(service)
+    if (service) chooseService(service)
     setStep(nextStep)
     setScreen('request')
   }
@@ -937,6 +870,7 @@ function RescueExperience() {
   }
 
   function selectMapLocation(coordinates: GpsCoordinates) {
+    setLocationMode('gps')
     setGpsCoordinates(coordinates)
     setLocationStatus('map')
     setLocationError('')
@@ -956,7 +890,6 @@ function RescueExperience() {
       setStep((current) => (current + 1) as RequestStep)
       return
     }
-    setScreen('preview')
   }
 
   function openHome() {
@@ -965,14 +898,13 @@ function RescueExperience() {
 
   function openRequestAtLocation() {
     if (selectedService) {
-      setLocationMode('manual')
       startRequest(undefined, 2)
       return
     }
     startRequest()
   }
 
-  function navigateToScreen(nextScreen: 'home' | 'history' | 'wallet' | 'profile') {
+  function navigateToScreen(nextScreen: MainScreen) {
     setScreen(nextScreen)
   }
 
@@ -983,6 +915,7 @@ function RescueExperience() {
         onNavigate={navigateToScreen}
         onPidginToggle={() => setPidgin((current) => !current)}
         onLocationClick={openRequestAtLocation}
+        onSos={() => setSosOpen(true)}
         onThemeToggle={() => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))}
         pidgin={pidgin}
         screen={screen}
@@ -999,6 +932,7 @@ function RescueExperience() {
             locationError={locationError}
             onUseLocation={pinpointHomeLocation}
             onMapLocationChange={selectMapLocation}
+            onSos={() => setSosOpen(true)}
             pidgin={pidgin}
             vehicleType={vehicleType}
           />
@@ -1020,7 +954,12 @@ function RescueExperience() {
               setLocationMode(mode)
               setLocationError('')
             }}
-            onSelectService={setSelectedService}
+            onSelectService={chooseService}
+            onVehicleTypeChange={setVehicleType}
+            details={details}
+            onDetailsChange={updateDetails}
+            sendHref={currentRequest ? whatsappLink(currentRequest) : ''}
+            onSend={recordSend}
             onUseLocation={useCurrentLocation}
             pickupLocation={pickupLocation}
             selectedService={selectedService}
@@ -1028,35 +967,46 @@ function RescueExperience() {
             vehicleType={vehicleType}
           />
         )}
-        {screen === 'preview' && selectedService && (
-          <PreviewScreen
-            location={previewLocation}
+        {screen === 'sent' && sentRequest && (
+          <SentScreen
+            onHistory={() => setScreen('history')}
             onNewRequest={() => {
               resetRequest()
               setScreen('request')
             }}
-            service={selectedService}
-            vehicleType={vehicleType}
+            request={sentRequest}
           />
         )}
-        {(screen === 'history' || screen === 'profile') && (
-          <EmptyScreen
-            onOpenWallet={() => setScreen('wallet')}
-            onStart={() => startRequest()}
-            screen={screen}
-          />
+        {screen === 'history' && (
+          <HistoryScreen onRemove={removeRequest} onStart={() => startRequest()} requests={requests} />
         )}
-        {screen === 'wallet' && (
-          <WalletScreen onBack={() => setScreen('profile')} />
+        {screen === 'profile' && (
+          <AccountScreen
+            onSave={(nextProfile) => {
+              setProfile(nextProfile)
+              saveProfile(nextProfile)
+            }}
+            onSos={() => setSosOpen(true)}
+            profile={profile}
+          />
         )}
       </main>
-      <footer className="border-t border-separator-border bg-background-primary-default">
+      <footer className="mb-16 border-t border-separator-border bg-background-primary-default lg:mb-0">
         <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-5 text-caption-1-regular text-text-secondary sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-10">
-          <span>© {new Date().getFullYear()} RoadRescue NG · Roadside assistance preview</span>
-          <span>Estimates are illustrative. In an emergency, call <a className="font-semibold text-emergency-red" href="tel:112">112</a>.</span>
+          <span>© {new Date().getFullYear()} RoadRescue NG</span>
+          <span>Prices are a guide until we confirm them. In an emergency, call <a className="font-semibold text-emergency-red" href="tel:112">112</a>.</span>
         </div>
       </footer>
-      <WhatsAppFloat />
+      {screen !== 'request' && screen !== 'sent' && <WhatsAppFloat />}
+      <BottomNav current={screen === 'history' || screen === 'profile' ? screen : 'home'} onNavigate={navigateToScreen} onSos={() => setSosOpen(true)} />
+      <SosSheet
+        gpsCoordinates={gpsCoordinates}
+        locationError={locationError}
+        locationStatus={locationStatus}
+        onClose={() => setSosOpen(false)}
+        onUseLocation={pinpointHomeLocation}
+        open={sosOpen}
+      />
     </div>
   )
 }

@@ -39,4 +39,5 @@ export type Service = {
   icon: IconName
   estimateMin: number
   estimateMax: number
+  options: string[]
 }

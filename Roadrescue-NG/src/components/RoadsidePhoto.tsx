@@ -3,7 +3,7 @@ function RoadsidePhoto() {
     <figure className="relative m-0 aspect-[16/10] overflow-hidden rounded-2xl border border-text-white/15 bg-brand-forest shadow-2xl sm:aspect-[4/3] lg:aspect-[16/10]">
       <img
         className="roadside-image absolute inset-0 size-full object-cover"
-        src="/roadside-tyre-change.jpg"
+        src={`${import.meta.env.BASE_URL}roadside-tyre-change.jpg`}
         alt="Two men working together to change a car tyre"
         fetchPriority="high"
         decoding="async"

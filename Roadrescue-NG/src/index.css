@@ -68,3 +68,4 @@ input {
     transition-duration: 0.01ms !important;
   }
 }
+.sos-sheet::backdrop { background: rgb(0 0 0 / .55); }
