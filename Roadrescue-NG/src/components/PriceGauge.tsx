@@ -46,14 +46,14 @@ function PriceGauge({ service }: { service: Service }) {
         ))}
         <path className="stroke-action" d={arc(161)} fill="none" pathLength={LIMIT} strokeWidth="18" style={{ strokeDasharray: `0 ${low} ${lit ? high - low : 0} 100`, transition: 'stroke-dasharray .7s ease-out' }} />
         <g style={{ transformOrigin: `${CENTRE}px ${CENTRE}px`, transform: `rotate(${angleOf(needle.at)}deg)`, transition: needle.ms ? `transform ${needle.ms}ms cubic-bezier(.35,.9,.35,1)` : 'none' }}>
-          <path className="fill-needle" d={`M${CENTRE + 62} ${CENTRE - 5}L${CENTRE + 162} ${CENTRE}L${CENTRE + 62} ${CENTRE + 5}z`} />
+          <path className="fill-text-primary" d={`M${CENTRE + 62} ${CENTRE - 5}L${CENTRE + 162} ${CENTRE}L${CENTRE + 62} ${CENTRE + 5}z`} />
         </g>
         {[0, 10, 20, 30, 40, 50].map((value) => {
           const [x, y] = point(122, angleOf(value)).split(' ')
           return <text className="fill-text-primary stroke-background-full text-[1.25rem] font-semibold" key={value} paintOrder="stroke" strokeLinejoin="round" strokeWidth="7" textAnchor="middle" x={x} y={Number(y) + 7}>{value}</text>
         })}
       </svg>
-      <WarningLight className="absolute left-1/2 top-[64.5%] size-[22%] -translate-x-1/2 -translate-y-1/2" id={service.id} />
+      <WarningLight className="absolute left-1/2 text-action top-[64.5%] size-[22%] -translate-x-1/2 -translate-y-1/2" id={service.id} />
     </div>
   )
 }

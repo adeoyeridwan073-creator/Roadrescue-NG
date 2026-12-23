@@ -67,15 +67,9 @@ function getInitialTheme(): Theme {
   return hour >= 6 && hour < 18 ? 'light' : 'dark'
 }
 
-// The Lekki-Ikoyi Link Bridge. public/roadrescue-mark.svg is the same drawing for browser tabs.
+// The logo: the Lekki-Ikoyi Link Bridge. The same file is the browser tab and home-screen icon.
 function BrandMark() {
-  return (
-    <svg aria-hidden className="size-9 shrink-0" viewBox="4 3 40 42">
-      <path d="M22.500 13 5 32M22.500 18 12.500 32M25.500 13 43 32M25.500 18l10 14" fill="none" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M19 5c2.200 2.700 3 5.300 3 9 0 10-1.400 19-4.600 29h4.200C23.400 35.500 24 28 24 20c0 8 .6 15.500 2.400 23h4.200C27.400 33 26 24 26 14c0-3.700.8-6.300 3-9h-3.200C24.700 6.700 24.200 8.300 24 10.300 23.800 8.300 23.300 6.700 22.200 5z" fill="currentColor" />
-      <path className="fill-action" d="M4 31h40v5H4z" />
-    </svg>
-  )
+  return <img alt="" className="size-10 shrink-0" height={40} src={`${import.meta.env.BASE_URL}roadrescue-mark.svg`} width={40} />
 }
 
 function AppHeader({ theme, pidgin, screen, onThemeToggle, onPidginToggle, onNavigate, onSos }: {
@@ -95,7 +89,7 @@ function AppHeader({ theme, pidgin, screen, onThemeToggle, onPidginToggle, onNav
   ]
 
   return (
-    <header className="text-text-primary">
+    <header className="bg-background-primary-default text-text-primary">
       <div className="mx-auto flex min-h-18 max-w-[1200px] items-center gap-2 px-4 sm:gap-6 sm:px-6">
         <a className="flex min-h-11 items-center gap-2 text-text-primary no-underline sm:gap-3" href="#home" onClick={(event) => {
           event.preventDefault()
@@ -133,8 +127,8 @@ function AppHeader({ theme, pidgin, screen, onThemeToggle, onPidginToggle, onNav
 
 const homeCopy = {
   en: {
-    title: "What's your car telling you?",
-    intro: 'Broken down in Lagos? Turn the dial to the problem, or tap it.',
+    title: 'Broken down in Lagos?',
+    intro: 'Turn the dial to the problem, or tap it.',
     price: 'See the price',
     danger: 'Someone is hurt',
     dangerAction: 'Emergency numbers',
@@ -148,8 +142,8 @@ const homeCopy = {
     waitText: "If it's safe, get everyone out on the side away from traffic. Put your hazard lights on, and set your warning triangle well behind the car. Wait behind a barrier if there is one.",
   },
   pcm: {
-    title: 'Wetin your motor dey talk?',
-    intro: 'Motor don spoil for Lagos? Turn the dial reach the problem, or tap am.',
+    title: 'Motor don spoil for Lagos?',
+    intro: 'Turn the dial reach the problem, or tap am.',
     price: 'See the price',
     danger: 'Person wound',
     dangerAction: 'Emergency numbers',
@@ -180,68 +174,73 @@ function HomeScreen({ service, onServiceChange, onContinue, gpsCoordinates, loca
 
   return (
     <div className="grid gap-16 lg:gap-24">
-      <div className="grid gap-5 lg:grid-cols-2 lg:gap-x-16">
-        <section aria-labelledby="home-heading" className="grid content-start gap-5">
-          <div className="px-2 lg:text-center">
-            <h1 className="text-[2.375rem] font-bold leading-[1.02] sm:text-[3rem]" id="home-heading">{copy.title}</h1>
-            <p className="mt-2 text-text-secondary">{copy.intro}</p>
+      <div className="grid gap-4 lg:gap-6">
+        {/* One column on a phone. On a wide screen: words, price and button on one side, dial on the other. */}
+        <section aria-labelledby="home-heading" className="sign grid gap-4 px-4 pb-5 pt-7 sm:px-9 sm:pb-8 min-[860px]:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] min-[860px]:gap-x-10 xl:gap-x-16 min-[860px]:gap-y-10 min-[860px]:px-12 xl:px-16 min-[860px]:py-12">
+          <div className="px-1 min-[860px]:self-end min-[860px]:px-0">
+            <h1 className="text-[2.25rem] font-extrabold leading-[1.05] sm:text-[3rem] xl:text-[4.25rem] xl:leading-none" id="home-heading">{copy.title}</h1>
+            <p className="mt-2 min-[860px]:mt-4 min-[860px]:text-[1.25rem]">{copy.intro}</p>
           </div>
-          <div className="-mx-2 sm:mx-0"><ServiceDial onSelect={onServiceChange} selected={service} services={services} /></div>
+          <div className="-mx-1 pt-1 sm:mx-0 min-[860px]:col-start-2 min-[860px]:row-span-2 min-[860px]:row-start-1 min-[860px]:self-center">
+            <ServiceDial onSelect={onServiceChange} selected={service} services={services} />
+          </div>
+          <div className="grid min-[860px]:max-w-[26rem] min-[860px]:self-start">
+            <p aria-hidden className="hidden min-[860px]:block">
+              <span className="block text-[1.75rem] font-bold leading-tight text-action">{service.name}</span>
+              <span className="block whitespace-nowrap text-[1.75rem] font-bold leading-tight">{formatNaira(service.estimateMin)} to {formatNaira(service.estimateMax)}</span>
+            </p>
+            <button className="min-h-16 rounded-md bg-action px-5 text-[1.375rem] font-bold text-on-action hover:bg-action-hover min-[860px]:mt-6" onClick={onContinue} type="button"><span className="min-[860px]:hidden">{copy.price}</span><span className="hidden min-[860px]:inline">Get help now</span></button>
+          </div>
         </section>
 
-        <div className="grid content-start gap-4 lg:content-center">
-          <button className="min-h-18 rounded-2xl bg-action px-5 text-[1.5rem] font-bold text-on-action hover:bg-action-hover" onClick={onContinue} type="button">{copy.price}</button>
-          <button className="flex min-h-18 items-center gap-4 rounded-2xl bg-emergency-red px-5 py-3 text-left text-text-white" onClick={onSos} type="button">
-            <svg aria-hidden className="w-11 shrink-0" fill="none" stroke="currentColor" strokeLinejoin="round" strokeWidth="3.5" viewBox="0 0 50 46"><path d="M25 3 48 43H2zM25 17 37 37H13z" /></svg>
-            <span className="grid"><strong className="text-[1.375rem] font-bold leading-tight">{copy.danger}</strong><span>{copy.dangerAction}</span></span>
-          </button>
+        <button className="flex min-h-18 items-center gap-4 rounded-2xl bg-emergency-red px-5 py-3 text-left text-text-white min-[860px]:px-12 xl:px-16" onClick={onSos} type="button">
+          <svg aria-hidden className="w-11 shrink-0" fill="none" stroke="currentColor" strokeLinejoin="round" strokeWidth="3.5" viewBox="0 0 50 46"><path d="M25 3 48 43H2zM25 17 37 37H13z" /></svg>
+          <span className="grid"><strong className="text-[1.375rem] font-bold leading-tight">{copy.danger}</strong><span>{copy.dangerAction}</span></span>
+        </button>
 
-          <section aria-labelledby="where-heading" className="mt-6">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-[1.75rem] font-bold leading-tight" id="where-heading">{copy.where}</h2>
-              <button
-                className="inline-flex min-h-12 items-center gap-2 rounded-md border-2 border-border-button-default px-4 font-semibold hover:bg-background-secondary-hover disabled:cursor-wait"
-                disabled={locationStatus === 'loading'}
-                onClick={onUseLocation}
-                type="button"
-              >
-                <Icon name="gps" size={20} /> {locationStatus === 'loading' ? copy.finding : copy.find}
-              </button>
-            </div>
+        <section aria-labelledby="where-heading" className="mt-6 grid gap-4 lg:mt-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
+          <div>
+            <h2 className="text-[1.75rem] font-extrabold leading-tight" id="where-heading">{copy.where}</h2>
             <p className="mt-2 text-text-secondary">{copy.whereHelp}</p>
+            <button
+              className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-md border-2 border-border-button-default px-4 font-semibold hover:bg-background-secondary-hover disabled:cursor-wait"
+              disabled={locationStatus === 'loading'}
+              onClick={onUseLocation}
+              type="button"
+            >
+              <Icon name="gps" size={20} /> {locationStatus === 'loading' ? copy.finding : copy.find}
+            </button>
             {locationError && <p className="mt-2 text-text-error-primary" role="alert">{locationError}</p>}
-            <div className="mt-4">
-              <Suspense fallback={<div aria-label="Loading map" className="location-picker-map-frame h-68 bg-background-secondary-default" />}>
-                <LocationPickerMap coordinates={gpsCoordinates} onSelect={onMapLocationChange} />
-              </Suspense>
-            </div>
-            <p aria-live="polite" className="mt-2 text-[1rem] text-text-secondary">
+            <p aria-live="polite" className="mt-3 text-[1rem] text-text-secondary">
               {gpsCoordinates ? 'Pin set. Now see the price.' : 'We only see your pin when you send a request.'}
             </p>
-          </section>
-        </div>
+          </div>
+          <Suspense fallback={<div aria-label="Loading map" className="location-picker-map-frame h-68 bg-background-secondary-default" />}>
+            <LocationPickerMap coordinates={gpsCoordinates} onSelect={onMapLocationChange} />
+          </Suspense>
+        </section>
       </div>
 
       <div className="grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
         <section aria-labelledby="how-heading">
-          <h2 className="text-[1.75rem] font-bold leading-tight" id="how-heading">{copy.how}</h2>
+          <h2 className="text-[1.75rem] font-extrabold leading-tight" id="how-heading">{copy.how}</h2>
           <ol className="mt-5 grid max-w-[38rem] list-none gap-4 p-0">
             {copy.steps.map((item, index) => (
               <li className="flex items-baseline gap-4 text-[1.125rem]" key={item}>
-                <span aria-hidden className="w-5 shrink-0 text-[1.5rem] font-bold leading-none text-accent-500">{index + 1}</span>
+                <span aria-hidden className="w-5 shrink-0 text-[1.5rem] font-bold leading-none text-accent-500 dark:text-accent-300">{index + 1}</span>
                 {item}
               </li>
             ))}
           </ol>
         </section>
         <section aria-labelledby="wait-heading">
-          <h2 className="text-[1.75rem] font-bold leading-tight" id="wait-heading">{copy.wait}</h2>
+          <h2 className="text-[1.75rem] font-extrabold leading-tight" id="wait-heading">{copy.wait}</h2>
           <p className="mt-4 max-w-[38rem] text-[1.125rem]">{copy.waitText}</p>
         </section>
       </div>
 
       <section aria-labelledby="questions-heading">
-        <h2 className="text-[1.75rem] font-bold leading-tight" id="questions-heading">Common questions</h2>
+        <h2 className="text-[1.75rem] font-extrabold leading-tight" id="questions-heading">Common questions</h2>
         <div className="mt-6 grid gap-x-12 gap-y-8 lg:grid-cols-2">
           {faqs.map((item) => (
             <div key={item.question}>
@@ -350,9 +349,9 @@ function RequestScreen({
         {step === 1 && (
           <>
             {selectedService && (
-              <div className="text-center">
+              <div className="sign px-4 pb-6 pt-5 text-center">
                 <PriceGauge key={selectedService.id} service={selectedService} />
-                <p className="-mt-1 whitespace-nowrap text-[clamp(1.75rem,9.4vw,2.5rem)] font-bold leading-tight">{formatNaira(selectedService.estimateMin)} to {formatNaira(selectedService.estimateMax)}</p>
+                <p className="-mt-1 whitespace-nowrap text-[clamp(1.375rem,7.2vw,2.5rem)] font-bold leading-tight">{formatNaira(selectedService.estimateMin)} to {formatNaira(selectedService.estimateMax)}</p>
                 <p className="mx-auto mt-1 max-w-[26rem] text-balance text-text-secondary">The dial shows thousands of naira. Bigger vehicles and longer distances can cost more. We confirm the price before anyone sets off.</p>
               </div>
             )}
@@ -559,7 +558,7 @@ function SentScreen({ request, onNewRequest, onHistory }: { request: RescueReque
       <ol className="grid list-none gap-3 rounded-2xl border border-border-button-default bg-background-primary-default p-4">
         {next.map((item, index) => (
           <li className="flex items-start gap-3 text-body-regular leading-6 text-text-primary" key={item}>
-            <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-chosen text-caption-1-semibold text-on-chosen">{index + 1}</span>
+            <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-accent-500 text-caption-1-semibold text-text-white">{index + 1}</span>
             {item}
           </li>
         ))}
@@ -598,7 +597,6 @@ function RescueExperience() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     document.documentElement.classList.toggle('dark', theme === 'dark')
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0c0c0c' : '#ffffff')
   }, [theme])
 
   useEffect(() => {
@@ -833,7 +831,7 @@ function RescueExperience() {
           />
         )}
       </main>
-      <footer className="mb-16 border-t border-separator-border lg:mb-0">
+      <footer className="mb-16 bg-background-primary-default lg:mb-0">
         <div className="mx-auto grid max-w-[1200px] gap-2 px-4 py-8 text-[1rem] text-text-secondary sm:px-6">
           <p className="font-bold text-text-primary">RoadRescue NG, Lagos</p>
           <p>WhatsApp <a className="font-semibold text-text-primary" href={`https://wa.me/${DISPATCH_WHATSAPP}`} rel="noreferrer" target="_blank">0901 648 6105</a></p>

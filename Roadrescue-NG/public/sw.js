@@ -1,4 +1,4 @@
-const CACHE_NAME = 'roadrescue-shell-v7'
+const CACHE_NAME = 'roadrescue-shell-v6'
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

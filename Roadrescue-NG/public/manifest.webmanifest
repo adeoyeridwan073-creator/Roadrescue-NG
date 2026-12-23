@@ -5,8 +5,8 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#111111",
-  "theme_color": "#111111",
+  "background_color": "#EEF2F1",
+  "theme_color": "#00603A",
   "icons": [
     {
       "src": "/roadrescue-mark.svg",

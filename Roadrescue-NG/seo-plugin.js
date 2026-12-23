@@ -53,12 +53,12 @@ export default function seo() {
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="The Lekki-Ikoyi Link Bridge drawn in white on black, with the words: Broken down in Lagos? Help with the price agreed first." />
+    <meta property="og:image:alt" content="The Lekki-Ikoyi Link Bridge drawn on a green road sign, with the words: Broken down in Lagos? Help with the price agreed first." />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">${JSON.stringify(structuredData).replace(/</g, '\\u003c')}</script>`
       const words = `<main style="max-width:60rem;margin:0 auto;padding:1.5rem;font-family:sans-serif">
-        <h1>What's your car telling you?</h1>
-        <p>Broken down in Lagos? Pick the problem. We confirm the price on WhatsApp before anyone sets off.</p>
+        <h1>Broken down in Lagos?</h1>
+        <p>Tap what you need. We reply on WhatsApp with a price before anyone sets off.</p>
         <ul>${services.map((service) => `<li>${escape(service.name)}: ${naira(service.estimateMin)} to ${naira(service.estimateMax)}</li>`).join('')}</ul>
         <p>WhatsApp <a href="https://wa.me/${DISPATCH_WHATSAPP}">0901 648 6105</a>. In an emergency, call <a href="tel:112">112</a>.</p>
         <h2>Common questions</h2>

@@ -1,9 +1,4 @@
-@import '@fontsource/saira-semi-condensed/latin-500.css';
-@import '@fontsource/saira-semi-condensed/latin-ext-500.css';
-@import '@fontsource/saira-semi-condensed/latin-600.css';
-@import '@fontsource/saira-semi-condensed/latin-ext-600.css';
-@import '@fontsource/saira-semi-condensed/latin-700.css';
-@import '@fontsource/saira-semi-condensed/latin-ext-700.css';
+@import '@fontsource-variable/overpass';
 @import './styles/globals.css';
 @import './tokens.css';
 @source "./";
@@ -18,8 +13,7 @@ body {
   min-width: 320px;
   margin: 0;
   font-family: var(--font-sans);
-  font-size: 18px;
-  font-weight: 500;
+  font-size: 17px;
   line-height: 1.5;
   text-rendering: optimizeLegibility;
   transition: background-color 180ms ease, color 180ms ease;
@@ -52,12 +46,28 @@ input {
   clip-path: inset(50%);
 }
 
+/* A road sign: flat green plate with the white line inside the edge. */
+.sign {
+  border-radius: 10px;
+  background: var(--color-sign);
+  color: #fff;
+  box-shadow: inset 0 0 0 4px var(--color-sign), inset 0 0 0 7px #fff;
+}
+
+/* On the sign, words are white and the dial is part of the sign. */
+.sign {
+  --color-text-primary: var(--color-text-white);
+  --color-text-secondary: var(--color-text-white);
+  --color-text-tertiary: var(--color-sign-unlit);
+  --color-background-full: var(--color-accent-500);
+}
+
 /* The dial scales with its own width, so sizes inside it are in cqw. */
 .service-dial {
   position: relative;
   container-type: inline-size;
   width: 100%;
-  max-width: 460px;
+  max-width: 500px;
   aspect-ratio: 1;
   margin-inline: auto;
   cursor: grab;
@@ -81,7 +91,7 @@ input {
   justify-content: center;
   gap: 1.2cqw;
   border-radius: 8px;
-  font-size: clamp(15px, 4.5cqw, 20px);
+  font-size: clamp(13px, 4.6cqw, 20px);
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
@@ -103,7 +113,7 @@ input {
   justify-content: center;
   gap: 1cqw;
   border-radius: 50%;
-  background: var(--color-background-secondary-default);
+  background: var(--color-sign-dark);
   text-align: center;
   pointer-events: none;
 }
@@ -114,7 +124,6 @@ input {
 
 .bg-button-primary {
   background: var(--color-action) !important;
-  transition: none;
   color: var(--color-on-action) !important;
 }
 
@@ -137,5 +146,7 @@ h1, h2 { text-wrap: balance; }
     transition-duration: 0.01ms !important;
   }
 }
+
+.sign :focus-visible { outline-color: var(--color-action); }
 
 .sos-sheet::backdrop { background: rgb(0 0 0 / .55); }
