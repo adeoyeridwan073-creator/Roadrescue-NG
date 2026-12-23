@@ -12,7 +12,7 @@ function LocationPreview({ locationStatus }: { locationStatus: LocationStatus })
     >
       <span className={hasLocation
         ? 'grid size-9 shrink-0 place-items-center rounded-full bg-status-success-bg text-status-success-text'
-        : 'grid size-9 shrink-0 place-items-center rounded-full bg-background-primary-default text-brand-forest'}
+        : 'grid size-9 shrink-0 place-items-center rounded-full bg-background-primary-default text-accent-500'}
       >
         <Icon name={hasLocation ? 'check' : 'pin'} size={18} />
       </span>

@@ -42,7 +42,7 @@ function SosSheet({
   return (
     <dialog
       aria-labelledby="sos-heading"
-      className="sos-sheet m-0 mt-auto w-full max-w-none rounded-t-3xl border-0 bg-background-primary-default p-5 text-text-primary sm:m-auto sm:max-w-md sm:rounded-3xl"
+      className="sos-sheet m-0 mt-auto w-full max-w-none rounded-t-2xl border-0 bg-background-primary-default p-5 text-text-primary sm:m-auto sm:max-w-md sm:rounded-2xl"
       onClick={(event) => { if (event.target === dialog.current) onClose() }}
       onClose={onClose}
       ref={dialog}
@@ -61,7 +61,7 @@ function SosSheet({
       <div className="mt-4 rounded-2xl border border-border-button-default p-4">
         <p className="text-body-medium">Tell someone you trust where you are</p>
         {gpsCoordinates ? (
-          <a className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-brand-whatsapp px-4 text-body-medium text-text-white no-underline" href={`https://wa.me/?text=${encodeURIComponent(shareText)}`} rel="noreferrer" target="_blank">
+          <a className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-action px-4 text-[1.0625rem] font-bold text-on-action no-underline" href={`https://wa.me/?text=${encodeURIComponent(shareText)}`} rel="noreferrer" target="_blank">
             <Icon name="whatsapp" size={18} /> Send my location on WhatsApp
           </a>
         ) : (

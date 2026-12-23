@@ -25,13 +25,13 @@ function HistoryScreen({ requests, onStart, onRemove }: {
           {requests.map((request) => (
             <li className="rounded-2xl border border-border-button-default bg-background-primary-default p-4" key={request.id}>
               <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                <h2 className="text-body-medium text-text-primary">{request.service}{request.option ? ` · ${request.option}` : ''}</h2>
+                <h2 className="text-body-medium text-text-primary">{request.service}{request.option ? `: ${request.option}` : ''}</h2>
                 <time className="text-caption-1-regular text-text-secondary" dateTime={request.createdAt}>{dateFormat.format(new Date(request.createdAt))}</time>
               </div>
-              <p className="mt-1 break-words text-caption-1-regular text-text-secondary">{request.place || 'Map pin'} · {request.vehicle}</p>
+              <p className="mt-1 break-words text-caption-1-regular text-text-secondary">{request.place || 'Map pin'}. {request.vehicle}.</p>
               <p className="mt-1 text-caption-1-regular text-text-secondary">Price guide {request.estimate}</p>
               <div className="mt-3 flex flex-wrap gap-2">
-                <a className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand-whatsapp px-4 text-caption-1-semibold text-text-white no-underline" href={whatsappLink(request)} rel="noreferrer" target="_blank">
+                <a className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border-button-default px-4 text-[1rem] font-semibold text-text-primary no-underline" href={whatsappLink(request)} rel="noreferrer" target="_blank">
                   <Icon name="whatsapp" size={17} /> Send again
                 </a>
                 <Button className="min-h-11 rounded-xl" onClick={() => onRemove(request.id)} type="button" variant="secondary">Remove</Button>

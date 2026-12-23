@@ -11,7 +11,7 @@ function ChoiceChips({ label, options, value, onChange }: {
         {options.map((option) => (
           <button
             aria-pressed={value === option}
-            className={`min-h-11 rounded-xl border px-3.5 text-caption-1-semibold transition ${value === option ? 'border-accent-500 bg-accent-50 text-accent-700 dark:bg-accent-950 dark:text-accent-200' : 'border-border-button-default bg-background-primary-default text-text-secondary hover:bg-background-secondary-default'}`}
+            className={`min-h-11 rounded-xl border px-3.5 text-[1rem] font-semibold transition ${value === option ? 'border-accent-500 bg-accent-500 text-text-white' : 'border-border-button-default bg-background-primary-default text-text-secondary hover:bg-background-secondary-default'}`}
             key={option}
             onClick={() => onChange(option)}
             type="button"

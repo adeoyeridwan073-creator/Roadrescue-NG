@@ -35,7 +35,7 @@ function AccountScreen({ profile, onSave, onSos }: {
         <Button className="min-h-11 rounded-xl" type="submit" variant="primary">Save my details</Button>
         <p aria-live="polite" className="text-caption-1-medium text-status-success-text empty:hidden">{saved ? 'Saved on this phone.' : ''}</p>
       </form>
-      <div className="mt-4 rounded-2xl border border-safety-yellow/40 bg-safety-yellow/10 p-4">
+      <div className="mt-4 rounded-2xl bg-background-primary-default p-4">
         <h2 className="text-body-medium text-text-primary">Stay safe while you wait</h2>
         <p className="mt-1 text-caption-1-regular leading-5 text-text-secondary">If it's safe, move away from traffic, turn on your hazard lights and wait somewhere visible.</p>
         <button className="mt-3 min-h-11 rounded-xl bg-emergency-red px-4 text-body-medium text-text-white" onClick={onSos} type="button">Emergency numbers</button>

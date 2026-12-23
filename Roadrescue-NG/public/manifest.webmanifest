@@ -1,12 +1,12 @@
 {
   "name": "RoadRescue NG",
   "short_name": "RoadRescue",
-  "description": "Quick, clear roadside help for Nigerian drivers.",
+  "description": "Roadside help in Lagos, with the price agreed first.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#F6F3EB",
-  "theme_color": "#042E19",
+  "background_color": "#EEF2F1",
+  "theme_color": "#00603A",
   "icons": [
     {
       "src": "/roadrescue-mark.svg",
