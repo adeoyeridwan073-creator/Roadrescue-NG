@@ -82,13 +82,13 @@ function AppHeader({ theme, pidgin, screen, onThemeToggle, onPidginToggle, onNav
 
   return (
     <header className="bg-background-primary-default text-text-primary">
-      <div className="mx-auto flex min-h-18 max-w-[1200px] items-center gap-6 px-4 sm:px-6">
-        <a className="flex min-h-11 items-center gap-3 text-text-primary no-underline" href="#home" onClick={(event) => {
+      <div className="mx-auto flex min-h-18 max-w-[1200px] items-center gap-2 px-4 sm:gap-6 sm:px-6">
+        <a className="flex min-h-11 items-center gap-2 text-text-primary no-underline sm:gap-3" href="#home" onClick={(event) => {
           event.preventDefault()
           onNavigate('home')
         }}>
           <BrandMark />
-          <span className="text-[1.25rem] font-extrabold leading-none">RoadRescue NG</span>
+          <span className="text-[1.0625rem] font-extrabold leading-none min-[375px]:text-[1.25rem]">RoadRescue NG</span>
         </a>
         <nav aria-label="Main navigation" className="hidden flex-1 gap-2 lg:flex">
           {navItems.map((item) => (
