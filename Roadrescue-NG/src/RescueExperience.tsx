@@ -17,6 +17,7 @@ import ChoiceChips from './components/ChoiceChips'
 import HistoryScreen from './components/HistoryScreen'
 import SosSheet from './components/SosSheet'
 import { services } from './data/services'
+import { faqs } from './data/site'
 import { loadProfile, loadRequests, mapsLink, saveProfile, saveRequests, whatsappLink, type Profile, type RescueRequest, type SavedRequest } from './lib/request'
 import { DISPATCH_WHATSAPP } from './data/contact'
 import type { GpsCoordinates, LocationStatus, Service, Theme } from './types'
@@ -234,6 +235,18 @@ function HomeScreen({ onChooseService, gpsCoordinates, locationStatus, locationE
           <p className="mt-4 max-w-[38rem] text-[1.125rem]">{copy.waitText}</p>
         </section>
       </div>
+
+      <section aria-labelledby="questions-heading">
+        <h2 className="text-[1.75rem] font-extrabold leading-tight" id="questions-heading">Common questions</h2>
+        <div className="mt-6 grid gap-x-12 gap-y-8 lg:grid-cols-2">
+          {faqs.map((item) => (
+            <div key={item.question}>
+              <h3 className="text-[1.25rem] font-bold leading-tight">{item.question}</h3>
+              <p className="mt-2 max-w-[38rem] text-text-secondary">{item.answer}</p>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   )
 }
