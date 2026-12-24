@@ -2,14 +2,14 @@
   "name": "RoadRescue NG",
   "short_name": "RoadRescue",
   "description": "Roadside help in Lagos, with the price agreed first.",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#EEF2F1",
   "theme_color": "#00603A",
   "icons": [
     {
-      "src": "/roadrescue-mark.svg",
+      "src": "./roadrescue-mark.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"

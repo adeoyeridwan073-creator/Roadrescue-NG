@@ -1,5 +1,5 @@
 // The address people and Google use. Change this one line when you buy a domain.
-export const SITE_URL = 'https://roadrescue-ng.vercel.app'
+export const SITE_URL = 'https://adeoyeridwan073-creator.github.io/My-portfolio/roadrescue'
 
 export const PAGE_TITLE = '24/7 roadside assistance and towing in Lagos | RoadRescue NG'
 export const PAGE_DESCRIPTION =

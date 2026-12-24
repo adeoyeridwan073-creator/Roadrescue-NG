@@ -16,7 +16,7 @@ createRoot(rootElement).render(
 )
 
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js').catch((error) => {
+  navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch((error) => {
     console.error('RoadRescue offline support could not be enabled:', error)
   })
 }

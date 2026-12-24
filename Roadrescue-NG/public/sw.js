@@ -1,11 +1,11 @@
-const CACHE_NAME = 'roadrescue-shell-v6'
+const CACHE_NAME = 'roadrescue-shell-v7'
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll([
-      '/',
-      '/manifest.webmanifest',
-      '/roadrescue-mark.svg',
+      './',
+      './manifest.webmanifest',
+      './roadrescue-mark.svg',
     ])),
   )
   self.skipWaiting()
@@ -35,12 +35,12 @@ self.addEventListener('fetch', (event) => {
         .then(async (response) => {
           if (response.ok) {
             const cache = await caches.open(CACHE_NAME)
-            await cache.put('/', response.clone())
+            await cache.put('./', response.clone())
           }
           return response
         })
         .catch(async () => {
-          const cachedPage = await caches.match('/')
+          const cachedPage = await caches.match('./')
           if (cachedPage) return cachedPage
           throw new Error('RoadRescue is unavailable offline until the first visit completes.')
         }),
